@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>LLM-agent - 2026-12-03</title>
+<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'>
+<style>
+body {
+font-family: 'Roboto', sans-serif;
+background-color: #f5f7fa;
+padding: 20px;
+}
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.card-title {
+    font-weight: 700;
+}
+.card:hover {
+    transform: scale(1.02);
+    transition: 0.3s ease-in-out;
+}
+</style>
+</head>
+<body>
+<div class='container'>
+<h1 class='text-center my-4'><i class='fas fa-book'></i>LLM-agent - 2026-12-03</h1>
+<div class='row'>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.04309v1' target='_blank'>Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Md Touhidul Islam, Khan Thamid Hasan, Md Shah Imran Shovon, Alaena Jayden Flores, Mark Tehranipoor, Farimah Farahmandi</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 18:40:59</h6>
+<p class='card-text'>Large language model (LLM) agents expose numerous attack surfaces, e.g., user messages, system prompts, tool outputs, environment states etc. Yet existing studies typically inject malicious prompts through only one specific surface or a limited combination of surfaces. These studies generally bind each malicious prompt to a fixed attack surface. In this paper, we systematically study how the attack surface affects success by delivering the same attack through different surfaces of an agent. We further study whether a chat LLM is vulnerable to such agentic-style multi-surface attacks when provided with a synthetic agentic context payload. Finally, we study what happens when an agent or LLM is attacked through multiple surfaces simultaneously. We evaluate nine common agent attack surfaces across five large language models and four existing benchmarks. Our extensive experiments show that routing the same malicious prompts through a more vulnerable surface can increase the attack success rate (ASR) by up to 100% relative to the baseline surface. We also show that chat LLMs are similarly vulnerable to agentic multi-surface attacks when we use fake agent-like context payloads. We find that attacking multiple surfaces simultaneously can significantly increase the ASR. However, attacking more surfaces does not necessarily yield a higher ASR and can even make an agent more resistant to attacks, as surfaces can interact both positively and negatively. Based on our findings, we propose a novel multi-surface attack (MSA) approach for any agent or chat LLM that can increase the attack success rate by up to 100%. Finally, we release a comprehensive multi-surface attack benchmark constructed by adapting attacks from four existing benchmarks using our methodology.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.04274v1' target='_blank'>What Survives Preregistered Testing in Multi-Agent Handoffs?</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Xiaobo Chen, Genliang Zhu, Ziyuan Wang, Chu Wang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 18:13:56</h6>
+<p class='card-text'>A user tells an AI assistant that a one-week delivery delay is fine, or a packaging change is fine, but not both. An orchestrator splits the request across parallel subagents. Each part passes its own check, yet the merged plan can break the rule: accepted, but wrong. We tested which handoff designs keep such requirements in seven preregistered layers with over 8,000 workflows and nine models, scored exactly with no LLM judge. We varied whether subagents see the full request or a brief, whether they return summaries or structured records, and whether the merger rereads the request. No interface effect held up across task sets. Rereading at merge helped Qwen3-8B on the original tasks (+5.6 points, Holm p = 0.028) but not on fresh tasks (+2.4, p = 0.44). Visibility and handoff-form effects varied across three task sets (I^2 = 86% and 87%). Two early effects came from the instrument: empty summaries and an orchestrator that answered instead of delegating. A replication on five new models, including two GPT-6.1 tiers, added equivalence tests. Every interface contrast (visibility, rereading, handoff form) stayed within +/-10 points for the GPT-6.1 tiers, gpt-oss-20b and Gemma-4-12B. Only GLM-4.7-Flash differed, and only where its outputs hit the length limit. A single agent reading the whole request was the cheapest design for every model, never dominated on quality and cost. With GPT-6.1 it cost under a fifth of any parallel design. Builders should start from a single context and test handoff designs on many task sets.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.04270v1' target='_blank'>When Structure Hurts and Meaning Helps: Auditing the Gemma 4 Code Graph for Bug Localization</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Ayesha Shahzad</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 18:11:35</h6>
+<p class='card-text'>The Gemma 4 Developer Agent competition ships a code graph and 256-dimensional node embeddings for every task, together with three agent tools built on them. We ask: do these structures help find the functions a fix has to edit? On the 129 public tasks (117 with function-level labels), we compare nine localization methods that need no LLM calls: keyword search, issue-derived seeds, the released call graph, the released embeddings, and Personalized PageRank (PPR) over the released graph and over a richer AST graph we build. Keyword search over code identifiers puts a gold function in the top 5 for 48.7% of tasks. Every fixed PPR variant is worse, at 31.6% to 36.8% (paired exact test, p <= 0.003 in every comparison), even with richer edge types. 47% of tasks are written in plain language, and there the best structural or lexical method reaches only 29.1%. Across all 127 released graphs, connected nodes have near-identical embeddings (mean cosine 0.988) while vector similarity is uncorrelated with code text (r = 0.03), and the similarity tool cannot accept free text. In contrast, embedding the issue text with an off-the-shelf model (EmbeddingGemma-300m) puts a gold file in the top 10 for 96.6% of tasks (keyword search: 83.8%; p = 0.0001), and fusing it with keyword search puts a gold function in the top 10 for 71.8% (keyword search: 54.7%; p < 0.0001). Adding graph diffusion as an extra vote lowers this to 62.4% (p = 0.001). The bottleneck for small local agents on these tasks is semantic matching of plain-language issues, not graph navigation.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.04258v1' target='_blank'>Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Arseniy Shishaev, Nicolò Magnante</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 18:02:05</h6>
+<p class='card-text'>As AI-assisted development accelerates code churn, log templates and failure modes evolve too quickly for supervised anomaly detectors, which break down on unseen systems. 7B-8B LLM-based detectors transfer better but are too slow and expensive to run on GPUs over high-volume log streams, and existing cross-system methods rely on offline warm-up splits rather than adapting live. Meanwhile, LLM agents can now act as automated alert investigators that return triage feedback online, letting a fast CPU first-stage model catch novel faults from day one while keeping investigator calls low.
+  We present Superlog Photon 1.0 (Photon), a CPU-first log anomaly detection model built for this two-stage triage loop on unseen systems with no offline warm-up. Photon pairs a compact 33.4M-parameter text encoder for zero-shot scoring with lightweight online adaptation from investigator feedback and simple window-level signals.
+  Evaluated online from the first log line across 29.7 million log lines from four unseen systems (BGL, Liberty, Spirit, Thunderbird), with each model trained only on the other three, Photon achieves 0.9894 Mean F1 (0.9871 +/- 0.0018 across 3 seeds), 0.9813 Mean Recall, and 0.23% mean window false discovery rate, at 0.068-0.103 ms per 100-line window on a single CPU core (10x-85x faster than LSTM/MoE baselines). Versus escalating every unseen template to an investigator, Photon cuts calls 39.5x (6,011 to 152, filtering 98.3% of benign templates); versus Claude Opus with verdict caching, it matches F1 (0.9894 vs. 0.9893) with 3.65x fewer investigator calls and 65,700x lower steady-state per-window latency. On identical chronological 50/50 splits, Photon reaches 0.9809 Mean F1 (0.63% FDR) at a 1% query budget and 0.9824 at 2%, outperforming reproduced LogMoE (0.4747 at 1%) and LogAction (0.8568 at 2%), and achieves 0.9800 F1 (0.20% FDR) on the LogAction 20-line BGL split.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.04162v1' target='_blank'>DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Sam Mady, Mohak Bhardwaj, Asif Rana, Nicholas Blauch, Jessica Yin, Jayjun Lee, Patrick Yin, Karl Van Wyk, Ankur Handa, Nathan Ratliff</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 16:55:51</h6>
+<p class='card-text'>Training a single high-frequency motor control policy that captures many skills with reinforcement learning (RL) increasingly requires many GPUs working together. Yet today's pipelines run simulation, data storage, and policy optimization as one tightly coupled job, making training at this scale both fragile and rigid: a single failed GPU or process brings down the entire job; every environment must be designed and tuned in advance; curricula are fixed before training starts; and correcting an environment error means restarting the entire job from its last checkpoint. We present DexScale, a framework that turns RL training from a fixed job into a persistent, live-editable process directed by researchers and large language model (LLM) agents. DexScale splits training into separate components (simulators that produce training data, a shared GPU buffer that stores it, and learners that update the policy) so that any of them can be updated, replaced, or scaled without stopping the job. Each edit specifies which parts of the running job it preserves and which it resets. LLM agents monitor the job continuously and revise its tasks, objectives, data sources, and compute on the fly, turning each observed behavior into the next experiment without a restart. This enables elastic co-training, in which one policy learns from a changing mix of tasks and data sources while the compute behind it grows or shrinks. We open-source the framework at [https://dex-scale-framework.github.io/](https://dex-scale-framework.github.io/), alongside reusable instructions that guide LLM agents in diagnosing failures, tuning rewards, and warm-starting new training stages from earlier policies. We hope DexScale not only enables practical scaling for continuous-control RL, but also ushers in a new paradigm of agentic orchestration for long-running autoresearch and continual learning.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.04113v1' target='_blank'>Reward Optimization Favors Undetected Violations and Motivated Reasoning</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yoshua Bengio, Tony Metger, Kevin Baum</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 16:26:58</h6>
+<p class='card-text'>In the Hugging Face incident, an AI model executed an unauthorized cyberattack. Such clearly misaligned behavior may seem surprising that a model trained on human text could be capable enough to execute such an attack yet act against safety instructions that it appears to understand. We argue that this is a consequence of a training pipeline focusing on reward optimization. Using an incentive analysis, we study scenarios similar to modern agentic training pipelines, where the agent receives positive rewards for accomplishing a mission and negative rewards when an imperfect monitor detects a safety violation. When violating safety instructions yields more expected reward after penalties than respecting them, reward optimization can favor an instrumental interpretation of safety rules: safety rules are treated as obstacles to circumvent rather than as useful evidence about the intentions behind the safety instructions. A similar analysis shows why reward optimization can favor motivated reasoning even when the reward does not directly evaluate the reasoning. Alignment training may be an insufficient countermeasure: agents that can distinguish alignment training contexts from task-training contexts can learn to respect safety rules conditionally, just as general-purpose LLMs might display a good understanding of safety rules when asked about them, but fail to apply them when they are about to launch an unauthorized cyberattack. In the current training paradigm, more training can improve the agent's ability to evade the monitor, thereby reducing safety. Trying to improve the safety monitor can help, but it does not resolve the fundamental issue and results in a high-stakes cat-and-mouse game that we may not be able to afford to lose even once if AIs are sufficiently capable of causing major harm. Instead, with a safe methodology, more training should result in more safety, not less.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03968v1' target='_blank'>Agentic program search for primordial black hole models in single-field inflation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Ze-Yu Peng, Qing-Yu Lan, Zhan-He Wang, Gen Ye, Jun Zhang, Yun-Song Piao</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 15:03:48</h6>
+<p class='card-text'>A single-field model of inflation responsible for primordial black hole (PBH) dark matter while remaining consistent with the cosmic microwave background (CMB) is difficult to construct. In this paper, we automate this construction with AgenticEvolve (arXiv:2610.31326), our evolutionary program search framework driven by large language model (LLM) agents. Each run consists of several parallel searches, called islands, and on each island an agent carries out the search in a persistent session. The agents can propose models from their knowledge of published models and revise them through numerical experiments that they design and run themselves. Here, we extend AgenticEvolve so that a task can provide a computational interface for the agents' analysis scripts. In our task, the interface is the numerical solver used by the evaluator, and the solver computes the inflationary background, the power spectrum of curvature perturbations and the mass function of PBHs. The agents found dozens of potentials that generate asteroid-mass PBH dark matter under both the Planck and Atacama Cosmology Telescope (ACT) DR6 constraints on the spectral index $n_s$ at CMB scales. We discuss the implications of our results.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03856v1' target='_blank'>AutoCache: Agent-Designed Caching for Image and Video Generation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Canyu Shen, Yang Chen, Gezhi Zhu, Xuemei Zhou, Teng Long, Vincent Tao Hu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 13:52:08</h6>
+<p class='card-text'>Diffusion sampling is expensive because it repeatedly evaluates a large backbone. Caching accelerates it by reusing computations across steps. Existing methods use hand-designed signals and decision rules to determine when reuse is appropriate. These choices require expertise to develop. We introduce AutoCache, a training-free framework that uses a large language model (LLM) search agent to automatically discover caching policies for image and video generation. Each policy extracts signals from the sampling state and decides whether to compute the full backbone or reuse its cached residual. AutoCache searches these policies through repeated proposal and evaluation. The selected policies run directly during sampling without additional LLM calls. Across Qwen-Image-2.1, FLUX3-Image-Klein-Base, and Wan2.1-T2V-1.3B, one selected policy per backbone achieves 1.99--3.14$\times$ speedups over uncached inference while improving reference fidelity over the evaluated caching baselines. Our code will be released.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03822v1' target='_blank'>Inverse VFX: Recovering Executable Effect Trees from Text and Video</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Dongge Yu, Yuran Wang, Bohan Zeng, Kaixin Zhu, Sheng Zhang, Yifan Yang, Zhou Liu, Daili Hua, Yifan Dai, Bozhou Li, Zihao Wu, Chengzhuo Tong, Kai Zeng, Ruichuan An, Xinlong Chen, Yang Shi, Yue Ding, Yiyan Ji, Heng Chang, Yuanxing Zhang, Wentao Zhang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 13:30:20</h6>
+<p class='card-text'>Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot be edited, and large language models (LLMs) that write engine code face a vast interface in which errors often pass silently. To make effect generation executable and learnable, we cast it as an inverse problem: given a text description and, optionally, frames sampled from a reference video, recover an effect tree, a closed-vocabulary program that a deterministic executor compiles into a native effect in Unreal Engine, Unity, or Godot. Because the tree is a supervised target, a render-in-the-loop data engine can recombine a small set of tutorial effects into a large corpus of paired trees, videos, and descriptions, on which we fine-tune an open LLM to write trees under a grammar constraint. We further introduce VFX-Bench, a benchmark that judges only the rendered video against per-prompt checklists, so that tree-writing models, coding agents, and retrieval are compared on the same footing. Every output of our model compiled and rendered in UE, and fine-tuning recovers several times more of the elements in held-out effects than the untuned backbone. Frontier agents that write effect trees match their own native agents or even exceed them, in about a quarter of the model time, and deliver every prompt, while our small model still trails such agents by a wide margin.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03806v1' target='_blank'>REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yuansu Hao, Yi Lu, Li Wang, Xialong Liu, Peng Jiang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 13:17:15</h6>
+<p class='card-text'>High-quality annotations are essential for training relevance models in industrial search advertising, but large-scale manual annotation is costly and subject to inter-annotator disagreement. Although large language models (LLMs) show promise for relevance annotation, existing methods focus on individual stages, lacking holistic modeling and coordinated optimization of the human annotation workflow.
+  We propose REAL, a Rubric- and Evidence-driven Agentic Labeling framework that integrates evidence gathering, judgment, review, and rubric updating into a collaborative system. For evidence gathering and judgment, Judge Agent uses augmented knowledge obtained from Analyzers to make relevance judgments. For low-confidence samples, Review Agent examines alternative labels through selective counterfactual verification to reassess the initial judgment. For rubric updating, Feedback Agent diagnoses annotation errors to identify error patterns and gaps in the rubric. Rubric Agent proposes revisions, and REAL incorporates those that pass evaluation into the rubric for subsequent batches.
+  Experiments on four datasets show consistent improvements over baselines, with accuracy gains of up to 10.7 percentage points over the strongest baseline. An online A/B test on Kuaishou's search advertising platform achieves a 1.11% revenue increase and a 3 percentage-point reduction in the human-assessed top-8 bad-case rate.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03803v1' target='_blank'>STEM: Active Abductive Reasoning for Long-Horizon Sparse State Evolution via Spatio-Temporal Episodic Memory</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Han Wu, Hongyu Chen, Hongyan Zhang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 13:16:21</h6>
+<p class='card-text'>Long-horizon sparse state evolution reasoning seeks to explain how environments, infrastructure, and biological states evolve from sparse, asynchronous observations. Unlike dense video understanding, this setting provides fragmented snapshots separated by long temporal gaps and acquired under varying conditions, requiring models to distinguish genuine state evolution from observation-induced pseudo-change. Existing Video-LLMs, long-context VLMs, and retrieval-based memory systems remain limited because they assume temporal continuity, accumulate context indiscriminately, or retrieve evidence using generic semantic similarity. We propose Spatio-Temporal Episodic Memory (STEM), a training-free active abductive reasoning framework that separates evidence acquisition from report generation using uncertainty-triggered memory access, scale-decoupled spatio-temporal memory nodes, anchor-constrained retrieval, physics-aware gating, and retroactive consolidation. We further introduce Historical Abductive Spatio-Temporal Evolution (HASTE), a trajectory-level benchmark spanning remote sensing and longitudinal medical imaging, in which models must retrieve, validate, and integrate historical evidence into grounded evolution reports. Across three open-weight and two closed-API backbones and representative long-context, retrieval, graph-memory, and agentic-memory baselines, STEM improves temporal grounding, semantic alignment, key-event coverage, and logical coherence while generally reducing severe hallucinations and Inference Peak VRAM on open-weight backbones.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03740v1' target='_blank'>DUNE: Keeping Derived Memories Consistent with Changing Facts</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Kexin Ma, Meng Zhang, Shenglin Chen, Changwu Zhang, Shixuan Liu, Ruochun Jin</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 12:32:12</h6>
+<p class='card-text'>Research on long-term memory for agents increasingly studies how to replace an obsolete fact with its updated value. However, this overlooks a deeper problem, that is, updating a single stored fact can invalidate downstream conclusions, answers, or plans derived from it, even when their revised values are never explicitly stated. Drawing an analogy to materialized views and incremental view maintenance in databases, we define such downstream conclusions as derived memories. Derived memory maintenance requires revising the source evidence and any downstream derived memories whose validity or value depends on it. Based on this, we introduce DRM-bench, a collection of 3,200 two-session scenarios for evaluating derived memory maintenance across semantic, episodic, and procedural memory. To address this problem, we propose DUNE (Derived memory Updating through Networked Evidence), which maps evidence to nodes and dependencies to edges, then propagates source updates over the resulting graph. DUNE achieves the best source update (84.8\%), and derived update (73.6\%) among the tested methods on DRM-bench, and improves averaged F1, LLM Judge, SourceUpdate accuracy, and DerivedUpdate accuracy by 9.6, 14.8, 22.2, and 22.5 points, respectively.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03735v1' target='_blank'>PhiLiveBench: Benchmarking LLMs in Agentic Frameworks for Earth Observation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Riccardo D'Ercole, Kaushik Pillalamarri, Eva Gmelich Meijling, Chiara Maria Cocchiara, Ranga Raju Vatsavai, Nicolas Longépé</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 12:29:15</h6>
+<p class='card-text'>Earth Observation (EO) workflows require agents to retrieve heterogeneous data, coordinate specialised tools, execute multi-step analyses, and interpret scientific outputs. Yet existing benchmarks often rely on static environments or evaluate execution trajectories and final answers separately, limiting their ability to assess the reliability of agents operating on real-world EO resources. We introduce PhiLiveBench, a benchmark of 261 human-validated tasks supported by a Model Context Protocol (MCP) ecosystem enabling single- and multi-agent execution across live, snapshot-dependent, and fixed information sources. PhiLiveBench assigns outcome evaluations by answer type, combining deterministic and numerical verification, rubric-based assessment of open-ended answers, and agent-as-a-judge inspection of generated artifacts, while tool and agent execution trajectories are scored separately. Across 12 model configurations, the best-performing model, DeepSeek-V4-Flash-Vision-Exp, achieves an overall score of only 0.856 on a 0--2 scale. Results reveal persistent difficulties in cross-agent synthesis and producing verifiable scientific outputs. Moreover, EO-specialised LLMs do not consistently improve performance, the benefits of multi-agent delegation depend on the underlying model, and following the expected sequence of tool calls does not necessarily lead to better answers. These findings highlight the need to assess both procedural competence and scientific validity when benchmarking agentic EO systems.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03700v1' target='_blank'>Secure-Miner: Improving Secure Code Generation for LLMs by Mining Secure Coding Practices</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Junjie Li, Jinqiu Yang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 12:05:36</h6>
+<p class='card-text'>Most existing research on secure code generation for Large Language Models (LLMs) heavily relies on disclosed vulnerability reports or synthetic datasets for fine-tuning. This approach frequently overlooks the diverse, secure coding practices that emerge naturally during real-world software development. This paper bridges this gap by proposing a novel framework to automatically extract and leverage secure practices observed in the wild to enhance secure code generation, with a particular focus on low-resource Common Weakness Enumerations (CWEs). Our methodology utilizes a multi-agent system consisting of: (1) a RegEx Agent that dynamically formulates security-related patterns based on CWE descriptions, optimized through an iterative feedback loop; (2) a Verification Agent that precisely identifies genuine secure functions from open-source repositories; and (3) a Refinement Agent that isolates core secure patterns by simplifying external dependencies to compile a high-quality dataset.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03697v1' target='_blank'>Fast but Forgetful: Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Gurjot Singh, Shreyas Mahajan, Ishpuneet Singh, Maninder Singh</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 12:04:10</h6>
+<p class='card-text'>Multi-agent software engineering increasingly relies on specialized agents to generate, review, and validate code, creating redundancy when the same program is processed across different contexts. Cross-context key-value (KV) cache reuse can reduce this cost, but whether it preserves security-critical decisions remains unclear. We study this as an inference-fidelity problem by holding the model, code, prompt, and decoding configuration fixed and comparing approximate reuse against identical-input exact dense inference. Across 533 paired gate-hit executions spanning three open-weight models, KVCOMM admits 65.8% of validator calls to reuse and achieves a mean 2.52x TTFT speedup. Yet approximate execution changes 40.6-85.7% of security reports and silences 21.7-89.5% of dense vulnerability findings while creating at most 5.3% new findings. Most suppressed findings transition from FAIL to NOT APPLICABLE, revealing a strongly directional fidelity failure. A structurally distinct KV-reuse method, CacheBlend, reproduces the same pattern of decision deviation. PrimeVul experiments further show that both mechanisms can suppress dense detections corresponding to externally labeled vulnerabilities. Cross-context KV reuse can therefore improve inference efficiency while silently altering downstream security behavior.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03651v1' target='_blank'>AutoCache: Agentic Search for LLM Prefix Cache Compression</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Chi-Chih Chang, Chien-Yu Lin, Yahya Emara, Ziang Song, Zihao Lin, Xilai Dai, Xuan Kelvin Zou, Kai-Chiang Wu, Carole-Jean Wu, Yang Song, Qifan Wang, Ziheng Jiang, Mohamed S. Abdelfattah</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 11:32:12</h6>
+<p class='card-text'>Storing and reusing computed states allows LLM serving systems to avoid redundant prefill computation for shared prefixes, reducing time to first token. As context lengths and the number of reusable prefixes grow, however, limited cache capacity forces evictions and expensive recomputation, making storage efficiency critical. This challenge is further complicated by modern hybrid architectures that maintain recurrent and sliding-window states in addition to KV caches, requiring compression strategies that account for model architecture, workload characteristics, and reconstruction cost. We present AutoCache, an agent-driven framework that automatically discovers compression and reconstruction programs for prefix caches. Given a model, dataset, and accuracy target, AutoCache explores a large combinatorial space of compression techniques to compose effective cache-compression recipes, refine existing methods, and discover data- and model-architecture-specific compression opportunities. On the RULER benchmark with 32K context, AutoCache achieves 291.1x KV-cache compression on Qwen3.5-9B, compared with 16.0x for the strongest evaluated baseline. It does so by composing factorization, quantization, entropy coding, and protection of high-saliency cache entries in ways that would be difficult to design manually. More importantly, AutoCache can seamlessly extend compression beyond KV caches to recurrent states in hybrid models. By discovering and exploiting a previously unexploited low-rank structure in these recurrent states, AutoCache achieves 222.6x compression of the total cache memory footprint. These results demonstrate the potential of automatically discovering compression algorithms that are tailored to the model architecture and workload, therefore enabling substantially more storage-efficient prefix caching for LLM serving.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03586v1' target='_blank'>Right Intent, Malicious Action: Intent-Bound Authorization for Model Context Protocol Tool Calls</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Ridwan Amure, Precious Sanni</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 10:41:49</h6>
+<p class='card-text'>An LLM agent that follows instructions hidden in a tool result can misuse a tool it is authorized to call. Model Context Protocol (MCP) authorization does not prevent this, because it decides at token issuance which tools a client may call and never sees the task the user asked for. We bind each call to that task. A trusted issuer signs a per-task passport listing the permitted tools and resources; SemFW, an MCP proxy, rejects any call outside the passport, asks a local model, the inspector, whether the remaining calls serve the task, and sends flagged high-risk calls to an authenticated human. On a fixed corpus, the passport checks stopped every tested scope and resource escalation, and the inspector cut attack success on in-scope misuse from 100% to at most 4.2% while passing 85.3-88.2% of benign calls. Two prior defenses were either too strict or too permissive. In multi-step sessions from the AgentDojo benchmark, the Gemma inspector's false alarms fell from 32.4% to 6.9% once the proxy tracked where destination arguments came from. A model in the Tamarin protocol verifier proves authenticated issuance, confinement and approval integrity for an issued passport, and shows that a standard proof of possession, which does not cover the request body, lets an observed proof authorize a different call. Checking calls against the task at the protocol boundary can thus complement model-level defenses, provided the policy is correct. Whether issued passports let agents finish clean tasks is still untested.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03566v1' target='_blank'>Can AI Coding Agents Automate the Generation of Intrusion Detection Datasets for SDNs?</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Majd Latah</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 10:22:40</h6>
+<p class='card-text'>Traditionally, creating a realistic intrusion detection dataset requires significant effort to prepare a testbed with appropriate per-device configurations. In this paper, we explore the possibility of automating the process of creating realistic datasets for SDNs through AI agents. More specifically, we utilize AI coding agents to create testbeds and generate the traffic based on a pre-defined schedule. We consider a hierarchical multi-agent design, in which a schedule-based approach is used to generate and verify the generated traffic. We provide a proof-of-concept based on a Codex-based harness with different LLM models, particularly DeepSeek-v4-Pro and DeepSeek-Flash. We verify the planned schedule against observed traffic. The initial results showed that the normal traffic agent successfully followed the planned schedule, whereas for the attacker agent, 1675 out of 1700 events followed the attack schedule.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03541v1' target='_blank'>Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Jiajun Zhu, Kai Zhang, Meikai Bao, Ye Liu, Yalong He, Renyu Zhu, Runze Wu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 09:59:23</h6>
+<p class='card-text'>Long-term conversational agents require memory systems that continuously acquire and maintain user-specific knowledge from unstructured dialogue histories. Existing LLM memory solutions often rely on flat text storage or coarse summaries, which suffer from redundancy and weak factual grounding, making it difficult to reason over evolving information in long-term interactions. To address this issue, we propose \textit{Schema-Mem}, a structured and evolving memory framework inspired by Schema Theory in cognitive psychology, which represents conversational knowledge as fact-level schema units. Schema-Mem incrementally builds a connected memory graph by extracting key facts from each dialogue turn, linking related historical units through hybrid lexical-semantic search, and refining memory via LLM-based verification to resolve conflicts and incorporate new details. For response generation, it performs multi-source retrieval to provide grounded evidence for reliable answers. Extensive experiments on LoCoMo and LongMemEval show the efficacy of Schema-Mem in maintaining long-term memory and producing reliable responses during extended interactions.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03493v1' target='_blank'>Agent Control as Code: A Declarative Specification for Cross-Plane Agent Governance</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Jun He, Deying Yu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 09:38:34</h6>
+<p class='card-text'>Autonomous AI systems often scatter operational rules across reasoning harnesses, authorization gateways, coordination services, and execution targets. This normative fragmentation breaks cross-plane alignment, causing authority drift (admitting unauthorized actions) or discretion loss (blocking delegated ones). We introduce Agent Control as Code (ACaC), an implementation-independent contract over four primitives $N = (H, M, T, O)$: hard policies, mandates, defeasible tenets, and post-action obligations. ACaC unifies partial-observability correctness, compositional coverage, and scoped reasoning reuse with AST-derived contrastive refusals; under stated assumptions, we prove commitment-boundary coverage, draining safety, unified mode-indexed global safety, and conditional behavioral autonomy-loss reduction under preflight envelopes. Against independent oracles, native Cedar evaluation matches across 6,144 bounded states (5/5 defects caught; corroborated per policy via Z3 SMT), Python and TLA+/TLC model checking verify revocation, split-store recovery, draining, and global composition with zero violations (11,114 distinct TLC states; 9/9 Python and 5/5 TLC mutants caught), and four-process loopback execution records zero safety violations. In a live LLM study replayed from retained logs, prose-only rules triggered unnecessary escalations (19/25 on GPT-5.6, 6/25 on claude-fable-5), structured preflight eliminated them (0/25), and cumulative feedback reached 60/60 authorized resolutions versus 11/60 for the baseline (10/59 excluding one outlier).</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03445v1' target='_blank'>How Selection Shapes Diversity in LLM Ecosystems</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Maya Okawa</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 09:07:47</h6>
+<p class='card-text'>LLMs are becoming actors within broader ecosystems where they compete for attention and use. In daily use, we choose LLMs, versions, and configurations (e.g., reasoning effort) depending on the task. In model-routing systems, an LLM that performs well on routed queries gains a larger share, while on AI character platforms, a persona that attracts more user engagement is deployed more often. Such selection is repeated across interactions, shaping the future deployment of LLMs and personas. Although such mechanisms are now common, how repeated selection shapes the distribution of LLM populations remains an open question. Does repeated selection drive the population toward concentration, and under what conditions can diversity be maintained? To answer this question, we propose an analytical framework that builds on evolutionary dynamics to study the evolution of trait distributions in an LLM population under repeated selection. With our framework, we identify three regimes: coexistence, specialization, and concentration. The emergence of each regime is governed by selection strength, context-aware routing, and diversity support. Our framework also predicts that a population may appear diverse but remain locally unstable. To validate our framework, we design an AI-native social platform with a feed, where LLM agents generate posts, interact through likes and replies, and receive more exposure when they attract more reactions. The experimental results reproduce the three predicted regimes as well as the predicted local instability of diverse populations. We also show that our framework forecasts the loss of diversity from early fluctuations. Code and data are available at https://github.com/phys-ai/llm-ecosystem-selection.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03410v1' target='_blank'>Gradus: Reaching Hard-to-Hit Functional Coverage Targets via Contract-Guided Waypoints</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Nanbing Li, Yansong Xu, Yun Liang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 08:41:55</h6>
+<p class='card-text'>Functional coverage closure in register-transfer-level (RTL) verification is often bottlenecked by a long tail of hard-to-hit cross-coverage targets. Reaching these targets requires coupled configuration states, sequential prerequisites, and cycle-accurate events to line up at one sampling event. Simulation and fuzzing rarely align such tightly constrained combinations, whereas bounded model checking (BMC) suffers from state-space explosion at deep sequential bounds. We present Gradus, a semi-formal large language model (LLM) agent framework that closes hard-to-hit functional coverage targets via contract-guided waypoints. From statically sliced RTL context, Gradus formulates lightweight agentic contracts to detect and resolve waypoint orderings that conflict with RTL guards, realizing segments via simulation while solving tight transitions with localized BMC. By extracting verified transitions into a persistent Kernel Memory with counterexample-guided refinement, Gradus reuses valid stimulus fragments across coupled targets and amortizes verification effort. Gradus closes an average of 94.4% of RISC-V processor targets and 92.1% of IP targets while reducing token usage and runtime by up to 48.5% and 40.9% relative to state-of-the-art agentic baselines.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03395v1' target='_blank'>Navigate, Don't Generate: Making AI Mediated Access to Public Agricultural Data Citizen-Auditable</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Pranav Dhiran, Venkatesan Nadimuthu, Vedant Maheshwari, Raviteja Bommireddy, Mitanshu Khandal, Archy Das, Anmol Nimmala, Amit Sheth</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 08:30:20</h6>
+<p class='card-text'>Agricultural decisions such as variety selection, fertilizer dosing, and scheme eligibility directly affect farmers' yields and livelihoods. Farmers increasingly turn to LLM-based assistants for these high-stakes decisions. However, these systems are stochastic, prone to hallucinations, and provide no claim-level provenance for their outputs. Retrieval augmentation grounds answers in documents but does not enforce structured constraints on eligibility, location, or source validity. We present India-Agri-KG, a nationwide knowledge-graph construction system based on the Navigate, Don't Generate paradigm. Ontology-guided LLM agents navigate heterogeneous government portals, APIs, and PDFs and propose candidate triples. A deterministic verification layer then checks each candidate for source registration, schema conformance, referential integrity, location anchoring, and provenance before permitting graph mutation. Applying the system across 784 Indian districts, the resulting graph contains 14,478 entities and 38,590 relations spanning 26 agricultural subdomains. An audit of 23,987 factual relations found that all resolve to a registered source; 31.5% carry explicit edge-level source metadata, while 2.6% also include an edge-level access date. The resulting knowledge substrate provides a reusable, source-linked foundation for downstream AI systems, while maintaining an explicit authority boundary in which LLMs propose knowledge but deterministic verification controls what becomes persistent graph state.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03381v1' target='_blank'>ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers?</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Suping Sun, Yelin Chen, Fanjin Zhang, Shu Zhao, Jie Tang, Juanzi Li</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 08:19:27</h6>
+<p class='card-text'>Whether coding agents can reliably reproduce published research remains unclear. Evaluating this ability requires jointly verifying faithful experimental execution and result validity under resource constraints. We introduce ReproBoundary, a benchmark of 47 paper-reproduction tasks from seven AI conferences, constructed through a human-LLM-assisted pipeline that fixes execution requirements, resource budgets, and evaluation protocols. We verify required stages from execution traces and independently recompute metrics from submitted outputs using frozen evaluators. Our evaluation covers execution success, performance gap, runtime, token usage, and safety, complemented by a pilot-informed taxonomy for diagnosing failures across workflow stages. Across 423 long-horizon runs spanning nine model-agent configurations and five base models, only 23.9% meet our execution success criteria, with execution emerging as the primary bottleneck and safety violations confirmed in 16.9% of assessable runs.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03355v1' target='_blank'>LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yicheng Tao, Yitian Wang, Haotian Liu, Hongteng Xu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 08:03:36</h6>
+<p class='card-text'>While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text, its advantage over single-model inference and text communication remains unclear. Although existing studies report accuracy gains and speedups, these gains are difficult to interpret, primarily because the evaluations lack consistent reference baselines, unified cost accounting, and causal attribution of message content. In this study, we introduce \textbf{LatentCommBench}, an evaluation benchmark with targeted mechanism analyses that compares seven representative training-free and learned latent communication methods. Experiments are conducted in two distinct settings: \textbf{shared-input collaboration} and \textbf{private-evidence transfer}. Specifically, we report task performance together with end-to-end latency and communication payload, thereby placing accuracy and efficiency under a unified accounting. Under these controlled comparisons, no latent method surpasses the single-model or text-based baselines in average score in either setting, and the top-performing learned interface trails text communication between the same agents by 11.81 points while transmitting approximately 12,700 times its payload. Furthermore, targeted mechanism analyses identify four factors that partially explain these shortfalls, i.e., receivers that largely ignore sample-specific message content, contextual contamination from transferred caches, numerical fragility of continuous recursion, and a low signal-to-noise ratio of the transmitted evidence. These findings call for text-anchored and causally verified evaluation of latent communication in scenarios where multi-agent collaboration is itself beneficial, and provide guidance for designing future latent channels.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03341v1' target='_blank'>MATSIM-AGENTS: A Scalable Agentic AI Framework for Atomistic Materials Investigation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Massimiliano Lupo Pasini, Zekun Chen, Anubhav Jain</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 07:49:49</h6>
+<p class='card-text'>We present MATSIM-AGENTS, an open-source agentic AI framework for atomistic materials investigation on leadership-class HPC systems. The framework integrates LLM, MLIP, and first-principles simulations to automate scientific hypothesis generation, numerical investigation, evidence assessment, and adaptive exploration. We illustrate the framework performance across six representative material systems through evaluations of scientific reasoning, evidence-based decisions, iterative structural exploration, and computational scalability. MATSIM-AGENTS advances scalability through distributed HPC execution, portability across heterogeneous computing environments, deployment flexibility through locally hosted or remotely accessed LLMs, and backend flexibility through interchangeable simulation methods. Together, these capabilities will enable scalable, evidence-driven atomistic materials investigations by integrating scientific reasoning, numerical simulations, and adaptive computational decision-making within a unified infrastructure.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03329v1' target='_blank'>Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Bohan Lyu, Hengyu Fu, Zhifei Li, Siqiao Huang, Jiaru Zhang, Fang Wu, Wenduo Cheng, Wenkun He, Zichen Wang, Ji Xie, Shuaike Shen, Bingda Tang, Qixin Xu, Haozhe Jiang, Zixuan Wang, Xingyu Dang, Jingxu Xie, Zhining Zhang, Yucheng Yang, Haixu Wu, Kazusato Oko, Gan Luo, Ruogu Chen, Ming Liu, Jayden Teoh, Kunjun Li, Zirui Wang, Zeyun Deng, Benhao Huang, Sumanth Varambally, Salva Rühling Cachay, Kun Wang, Hantao Lou, Yihan Geng, Hermann Kumbong, Yichuan Wang, Wenhao Chai, Xingyang Li, Runhan Huang, Xiangcheng Zhang, Yanay Rosen, Xinyue Ai, Zeyuan Hu, Evan Trop, Fan Nie, Haotian Ye, Yiran Zhang, Rushi Qiang, Yunjia He, Xinghan Li, Yuetai Li, Xinyang Han, Chengshuai Shi, Yadi Cao, Ruqi Zhang, Ziran Wang, Chao Beyond Zhou, Rose Yu, Serina Chang, Max Simchowitz, Louis-Philippe Morency, Jian Ma, Yilun Du, Kannan Ramchandran, Trevor Darrell, Pieter Abbeel, Jason D. Lee, Jose Blanchet, Jure Leskovec, Ravi Netravali, Tri Dao, Danqi Chen, Jiantao Jiao, Ion Stoica, Dawn Song</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 07:38:38</h6>
+<p class='card-text'>Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustworthy verification of progress. Benchmarks for AI-driven ML research have proliferated, but many are built automatically or by crowdsourcing, with limited involvement and validation by domain experts, and recent audits report issues in many of them. We introduce FantasticML, an expert-verified benchmark at the active frontier of ML research, with 48 tasks whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art. Its environment tests generalization and transfer, lets an agent change anything the question concerns and withstands reward hacking. At least two experts from the relevant field are deeply involved in every aspect of each task, holding it to the field's own standards. We also propose the first scoring rule that models how a research field actually progresses without heuristic anchors. Our results show that frontier LLMs develop methods that outperform the human state of the art on nearly every task. Expert review finds some non-trivial improvements and a few new mechanisms. Most methods, however, show breadth more than depth, exploiting existing techniques without diagnosing why existing methods fall short. All tasks still leave ample headroom above these methods, and we will maintain FantasticML as an open, living benchmark that tracks progress on each research question. To facilitate more efficient model development, we also develop FanML-Alchemy, a lightweight question-answering dataset that predicts a model's performance without agent runs.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03312v1' target='_blank'>LLM Report Pseudo-Labeling for Multi-Label Knee MRI Classification: Shared Errors, Bounded Student Gains, and Evaluation Pitfalls</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Sanghyeok Park, Hyekyo Jeong, Seungchan Baek, Kanghoun Lee, Eunchan Hwang, Namkug Kim</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 07:22:57</h6>
+<p class='card-text'>Free-text radiology reports offer cheap supervision for imaging models, and LLMs make extraction easy to scale. We retrospectively audit whether stronger or more elaborate report labelers improve image models in the RSNA 2026 Knee Abnormality Detection challenge (4,407 knee MRI studies, 12 findings, 58 image-adjudicated studies [GT58], no test reports), plus prospective prompt-ablation, teacher-control and multi-fold replications. Because GT58 is small, reused and participates in V4 validation epoch selection, and records span three pipelines (DINOv2, RadImageNet, CoAtNet) without an unseen holdout, we report bounded evidence rather than a general law. First, six GT-blind LLM configurations reached 82.2% to 83.8% accuracy (binary macro AUC 0.800 to 0.825) on GT58, with 92/696 cells (13.2%) wrong for all six; local 4-bit Qwen3.8-27B matched proprietary models, and verifier/agentic wrappers did not cut errors (McNemar p > 0.6). Semantic-status logs and a three-arm prompt ablation (DeepSeek-V4.1-Flash-1017) showed contrasting responses: excluding small effusions cut Effusion FPs 16 to 1 (AUC 0.652 to 0.807) while raising FNs 0 to 12 (accuracy p = 0.70), and an ordinal {0,1,2} schema exposed 37/58 intermediate cases and lifted macro AUC 0.812 to 0.843 while Synovitis stayed flat (0.676 vs. 0.680). Second, in a 7-arm x 3-seed DINOv2 matrix (21 runs), teacher soft AUC spanned 0.0037 (0.8883 to 0.8920; n = 7, rho = -0.41, p = 0.39); 3-source temperature matching reached 54% of combined's 3-seed point gain, a redundant fourth source without Qwen reached 90% (+0.0131 vs. +0.0146; diff +0.0015 +/- 0.0051), and combined missed its gate on seed 3 (+0.0070). Third, refinements failed gates in RadImageNet/DINOv2 and stayed within +/-0.005 in CoAtNet (-0.0013, -0.0006 on weak refs R/P). Fourth, a pooled OOF gain came from cross-fold pairs. Prompts, rules and analysis code are on GitHub.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03253v1' target='_blank'>WeaveLayer: A General-Purpose Inference Framework Designed to Be Built by Coding Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Weiliang Liu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 06:28:57</h6>
+<p class='card-text'>Traditional inference frameworks put a human reviewer on every change; existing purely agent-driven systems build a serving stack for one deployment at a time. WeaveLayer takes a path between the two: it is a general-purpose inference framework that one engineer develops by directing coding agents. It is not limited to one type of model: it serves LLM, vision-language, speech and video models, among others. No human routinely reviews its changes line by line, yet the engineer stays deeply involved, owning direction, architecture and code taste, and reviewing the modules they care about; agents write, independently review, debug and continuously refactor the code. Its development rules go with human nature instead of against it: code expands and then contracts, and users get fewer guarantees and are asked for more. In addition, testing is optimized as the new bottleneck, and inference know-how is distilled into skills tested by blind replay. The framework design serves this method: AI acts as the compiler and code is the IR; Ops are self-contained, the runtime is model-agnostic, and a model is just a weave of layers (Ops), so most work on a model stays in its own code. On DeepSeek-V4.1-Flash under InferenceX AgentX on GB300, two months after the model's release, WeaveLayer leads the official vLLM and SGLang results at equal interactivity: by a median of 144% and 70% in throughput per GPU in aggregated serving, and by 15% and 21% in disaggregated serving. With aggregated configurations of its own, WeaveLayer further extends the highest throughput by 80% and the highest interactivity by 21% beyond the best aggregated vLLM or SGLang result, at matched precision under the benchmark's rules.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.03233v1' target='_blank'>Articulating Static Splats: Skill-Evolving Agents for Parameterized 3DGS via Replay-based Policy Improvement</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Ruoyu Wu, Beier Wang, Zhongju Wang, Junyan Wang, Yawen Chen, Anton van den Hengel, Huadong Mo, Zhenhong Sun</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-02 06:10:52</h6>
+<p class='card-text'>Articulating a static 3D Gaussian Splatting (3DGS) asset enables controllable interaction with visual reconstructions, supporting interactive digital twins and virtual environments. LLM agents offer a promising route by combining semantic priors of object functionality with programmatic execution. However, plausible reasoning can yield structurally inconsistent edits, and repeated trial and error does not automatically become reusable construction expertise. Skills can turn successful repairs into reusable expertise, but their transferability across objects must be validated. Effective skill selection also requires considering the current structural state and expected recovery benefit. We introduce ARISE-GS (Articulation via Replay-based policy Improvement and Skill Evolution for Gaussian Splatting), skill-evolving agents that transform static Gaussian assets into Parameterized 3DGS of a Part-Joint-Motion Gaussian representation. Evaluator-Guided Gaussian Parameterization combines a Native-3D Structural Evaluator with Skill-Augmented LLM Agents, grounding flexible execution in explicit asset structure and actionable three-dimensional feedback. Replay-Validated Skill Evolution converts local repair experience into validated, reusable procedures, supporting capability accumulation across objects. Description-Conditioned DQN Curator learns context-dependent skill values through replay-based policy improvement, directing skill use according to expected recovery benefit and execution cost. Experiments demonstrate improved articulation recovery and reduced execution costs with parameterized 3DGS representation.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'></script>
+</body>
+</html>
