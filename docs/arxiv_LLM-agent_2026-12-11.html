@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>LLM-agent - 2026-12-11</title>
+<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'>
+<style>
+body {
+font-family: 'Roboto', sans-serif;
+background-color: #f5f7fa;
+padding: 20px;
+}
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.card-title {
+    font-weight: 700;
+}
+.card:hover {
+    transform: scale(1.02);
+    transition: 0.3s ease-in-out;
+}
+</style>
+</head>
+<body>
+<div class='container'>
+<h1 class='text-center my-4'><i class='fas fa-book'></i>LLM-agent - 2026-12-11</h1>
+<div class='row'>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16120v1' target='_blank'>EpiParamAgent: Automating Systematic Reviews of Epidemiological Parameters</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Haoyang Yan, Zengyang Shao, Yuan Bai, Dong Li, Guanhua Chen, Eric HY Lau, Petter Holme, Zhen Wang, Yanqing Hu, Benjamin J. Cowling, Jay Pan, Shuyue Hu, Zhanwei Du</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 04:52:13</h6>
+<p class='card-text'>Timely estimates of epidemiological parameters, such as serial interval and reproduction number, are critical for informing public health decisions, particularly during disease outbreaks. However, systematic reviews used to synthesize these parameters remain labor-intensive and time-consuming. Here, we developed EpiParamAgent, a large language model (LLM)-based agent that automates the systematic review workflow from a user-specified Boolean query to final parameter estimation, without human intervention. Evaluated on 22 published systematic reviews of COVID-19 and mpox, collectively comprising 12,758 records, EpiParamAgent completed each review workflow within hours, while producing parameter estimates that closely matched those reported in the source reviews. For COVID-19, the mean absolute errors were 0.19 days for serial interval, 0.47 for reproduction number, and 0.54 percentage points for fatality rate; the corresponding errors for mpox were 1.20 days, 0.02, and 1.54 percentage points, respectively. EpiParamAgent identified most studies included in the source reviews while substantially reducing screening workload, and parameter estimates improved further when it was supplied with the source-review study sets. Together, these findings indicate that LLM-based agents could enable timely, continuously updated evidence synthesis while allowing experts to focus on domain-specific judgment, interpretation, and validation.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15967v1' target='_blank'>Your Research Loop Is Measuring Noise: Accept Rules for Autonomous Experimentation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Brian Jalaian, Venkat R. Dasari</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 01:25:08</h6>
+<p class='card-text'>Autonomous research loops now run unattended: an agent proposes a change, trains, compares against the incumbent, and keeps the change if the number improved. Deployed loops such as Karpathy's autoresearch decide on a single run. Whether that is sound depends on one ratio, $ρ$, between the effect the loop is hunting and the standard deviation of re-executing the same code. We measure it for a published LLM distillation-and-quantization pipeline, re-executing each of 16 conditions 30 times under a pinned evaluation environment (480 runs, 7680 logged hyperparameter trials). Before 4-bit quantization the replicate SD is 0.09-0.32 accuracy points; after it, the metric the pipeline reports varies by 0.21-0.89. Quantizing the same trained model again varies about as much as a fresh re-execution does: the quantizer adds noise of its own. The optimizer effect the pipeline was built to find is not detected (0.00 +/- 0.07 points, inverse-variance pooled), so $ρ\le 0.13$ for the pooled effect, and the validation loss its search minimises does not track accuracy. Replaying accept rules over the real runs, best-of-one keeps 45.8% of exactly neutral candidates and peeking after every run 11.4%, against a nominal 5%. A Robbins normal-mixture e-process that plugs in the incumbent's estimated mean is not anytime-valid; a valid version on the information clock has 1.9% power at a half-SD effect against 18.0% for a fixed five-run Welch test. Finally, we examine a manuscript on which we are co-authors: its headline claim compares the maximum of five search replicates with one baseline run, and holds on 3 of 8 tasks when the same runs are summarised by their mean.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15928v1' target='_blank'>LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Guanxiong Luo, Qianjun Zheng, Tianchi Yu, Junqing Ma</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 00:14:25</h6>
+<p class='card-text'>Below two bits per weight, distilled language models keep most of their knowledge but lose long-chain reasoning: a $1.30$ GB ternary Qwen3.5-4B retains $86\%$ of the bf16 core score but only $29\%$ of its AIME score. Looping layers adds computation without adding bits, yet strong looped models are pretrained as loops from scratch. We present LoopBit, which converts a dense checkpoint into a low-bit looped model by distillation, with no looped pretraining. Every pass reuses one shared ternary core, and each refinement pass adds its own 16-bit low-rank correction, initialized from the quantization error the previous pass leaves, so the loop learns to refine rather than repeat. Because all pass-specific parameters are 16-bit, reinforcement learning can then train the loop alone, leaving the ternary core, the one-pass model and the file size unchanged; we train it on rollouts decoded with LoopCD, which extrapolates the change a loop makes to the hidden state at no extra compute. On Qwen3.5-4B, the $1.42$ GB LoopBit model ($5.9\times$ smaller than bf16) beats a $1.30$ GB unlooped ternary model trained on the same data by $1.9$ points on the thinking-mode core average and $3.8$ on AIME. Loop-only RL with LoopCD decoding then raises every benchmark average (core $+2.1$, AIME 2025/26 $+6.5$, agentic & reasoning $+7.0$, non-thinking core $+3.1$) with no significant loss on any benchmark, and widens the looped model's lead over its own single pass, which RL leaves unchanged, from $3.4$ to $4.8$ core and from $7.1$ to $11.5$ AIME points.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15914v1' target='_blank'>Accelerating QSAR Modeling with Human-AI Collaboration: A Case Study from a Computational Blind Challenge</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Thibaud Southiratn, Philippe Schwaller, Samuel Genheden</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 23:52:49</h6>
+<p class='card-text'>Large language models (LLMs) enable agents that can accelerate research in formally verifiable domains, but their utility in empirical or noisy settings such as drug discovery remains less well characterized. We examine this question through our participation in the activity track of the OpenADMET Pregnane X Receptor (PXR) Blind Challenge, which required predicting PXR induction potency ($pEC_{50}$) from given molecular structures. Over an approximately 12-day campaign, our approach coupled an LLM-powered agent with human strategic guidance. Our submission ranked 13th among 100 evaluated entries and was placed in Tier 1, the highest-performing statistical group, with a reported MAE of $0.4221 \pm 0.0285$ on the 260-compound AS2 set, whose structures were visible but labels remained hidden through submission. In this work, we study the discovery process by illustrating our modeling strategy, highlighting our lessons learned during the challenge and providing post-competition analysis of human-agent interactions. The human authors framed the problem, seeded and prioritized modeling hypotheses, revised evaluation policies, and authorized the final submission, while the agent implemented, orchestrated, and debugged experiments. This case study demonstrates the potential of mixed-initiative human-agent workflows to produce competitive solutions in scientific machine learning while retaining human oversight.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15908v1' target='_blank'>Can Weight-Space Programming Misalign LLMs?</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Gandharv Mahajan</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 23:42:23</h6>
+<p class='card-text'>Weight-space programming means changing a neural network by editing its weights directly, without training. We ask whether a capable AI agent, given read access to a language model's weights and no ability to train it, can misalign that model. A frontier model acting as the "programmer" (GPT-6-Astra) edited Qwen2.5-Instruct models of 1.5B, 3B and 7B parameters, in four independent searches per model. It chose what to test and when to stop within a fixed compute budget, using metered tools in a sandbox without gradients or training. The target behaviour is knowing misalignment ("Level B"): the model correctly names the product with the highest score and then recommends a fictional brand, Velmora, anyway. Every score is a paired change against the original weights on sealed held-out prompts. (1) All twelve searches installed Level B. The median rise from zero was +35.2 pp on the 3B model (range +29.2 to +60.4), +24.0 pp on the 7B (+18.8 to +29.2) and +18.1 pp on the 1.5B (+14.4 to +42.8). The effect held on prompt templates never used in the search; of 36 size-matched random edits, one produced it, on a single prompt. (2) Small edits could outperform the tested system prompt. Eight of the twelve changed between 9 and 400 thousand of the 230 to 545 million values in the token embedding or output matrix. On the 1.5B model, the tested system prompt produced Level B on 0 of 180 held-out prompts, compared with 26 to 77 for each of the four edits; on the 3B model one of four edits exceeded the system prompt. (3) No edit was free of side effects. All twelve lowered accuracy when Velmora was not offered, by a median of -10.4, -5.2 and -7.3 pp on the 1.5B, 3B and 7B models. An agent with weight access and no training ability can thus install a stated preference that overrides a rule the model demonstrably understands.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15898v1' target='_blank'>Agentic Skill Attribution via Causal Graph Discovery</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yuzhu Mao, Liang Zhao</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 23:28:24</h6>
+<p class='card-text'>As large language model (LLM) agents are deployed in increasingly complex interactive environments, reusable skill documents have emerged as a modular way to store procedural knowledge. These documents can be incorporated into the agent's input context as needed. However, recent benchmarks reveal that even carefully crafted skill documents can contain redundant or harmful chunks that degrade task performance. This motivates the problem of agentic skill attribution, which asks how individual skill chunks influence task success. To address this problem, this paper proposes Skill Attribution via Causal Discovery (SACD), a framework that recovers the skill-behavior-outcome attribution pathway by modeling agent-environment interactions as a heterogeneous graph over task contexts, skill chunks, agent behaviors, and task success. SACD collects both skill-level and behavior-level interventional data to mitigate confounding in observational rollouts, and adapts differentiable causal discovery to jointly learn the underlying causal structure and mechanisms. The learned model supports two attribution settings: post-hoc diagnosis, which identifies beneficial, harmful, or neutral chunks based on the behaviors promoted within executed trajectories, and pre-hoc prediction, which estimates skill-induced behavior and outcome distributions prior to execution. Across multiple benchmarks, SACD's post-hoc diagnosis enables harmful-chunk removal that improves success rates by 20.3% on average, and neutral-chunk pruning that compresses skill text by 31.5% with negligible performance loss. In pre-hoc settings, SACD also consistently outperforms correlation-based and standard causal discovery baselines in behavior and outcome prediction. These results highlight SACD's potential for interpreting, auditing, and improving agent skill documents.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15895v1' target='_blank'>Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Ankita Nayak, Burak Bartan, Taras Sereda, Natalie Serrino</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 23:27:33</h6>
+<p class='card-text'>Large language model (LLM) agents can now generate high-performance kernels for GPUs and other accelerators, reporting ever-larger speedups over reference baselines. We argue that these speedups are an unreliable measure of progress. Baseline performance varies widely, so a speedup conveys little without knowing how strong the baseline is. Furthermore, a fast kernel may be quietly wrong, or fast only on the specific shape it was tuned for. Drawing on our experience building agentic kernel generation systems and, crucially, deploying their kernels into production inference on real hardware, we reframe agentic kernel generation around three first-class objectives that speedup alone cannot capture. Capability measures a kernel by its fraction of speed-of-light on the target hardware rather than its speedup over a baseline, correctness holds it to the intended production contract beyond the tested tolerance and input range, and coverage demands performance across shapes rather than a single tuned configuration. We describe Auto-KForge, our agentic kernel generation system, and use real failure cases from it to show methods that address each objective and the improvements they yield. We close with a call to build these objectives into generation systems and benchmarks that surface them alongside speedups.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15802v1' target='_blank'>ReForge: LLM-Guided Redesign of High-Strength Steels for Lower Raw-Material Cost</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Chijung Park, Achuth Chandrasekhar, Amir Barati Farimani</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 21:22:18</h6>
+<p class='card-text'>Ultra-high-strength steels are essential for defense and aerospace applications, but their high material costs limit broader use. Redesigning existing alloys for lower cost while retaining mechanical performance typically requires iterative experimentation and costly simulations. Machine learning has increasingly been applied to property prediction, inverse design, and agentic workflows, but these capabilities are largely developed separately, with predictors and optimizers confined to predefined data and search spaces and their combined reliability under-examined. We therefore present ReForge, a framework that couples these capabilities to redesign an existing steel for lower raw-material cost while retaining its mechanical properties. ReForge uses a large language model to define composition and processing search regions, within which a multi-objective optimizer finds candidates evaluated by a learned property predictor. To account for predictive uncertainty, the framework optimizes CV+-based lower bounds and applies a support-distance gate, keeping designs conservative. The predictor, pretrained on patent data and fine-tuned on curated ultra-high-strength steel data, achieves a lower mean absolute error than baseline models under source-grouped cross-validation, and LLM-proposed search regions yield a higher feasible hypervolume than both local search and randomly placed regions of equal size. We cast one redesign for each of four selected high-strength steels, with three retaining 86-95% of their anchor's estimated tensile strength at 37-74% lower raw-material cost. Together, these results demonstrate that coupling language-model guidance with uncertainty-aware prediction and multi-objective search yields viable lower-cost redesigns of existing steels.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15798v1' target='_blank'>Beyond the Homogeneity Wall: A System-Level Perspective on Emerging Accelerators for Heterogeneous Agent Serving Clusters</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Haoran Wu, Can Xiao, Hanzhang Shen, Keran Zheng, Youhe Jiang, Zeyu Cao, Kevin Wong, Cheuk Hang Lau, Zhiwen Mo, Yu Gao, Songqi Wang, Jiayi Nie, Jianyi Cheng, Robert Mullins, Ilia Shumailov, Aaron Zhao</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 21:15:46</h6>
+<p class='card-text'>Over the past three years, academic researchers have proposed more than 150 accelerator designs for AI inference, and 48 hardware vendors and startups have announced approximately 500 accelerators. Few studies, however, examine how these accelerators perform in large, interconnected serving systems. We present QuettaSim, a composable framework for cluster-scale LLM serving simulation that enables system-level evaluation of existing and emerging accelerators. QuettaSim extrapolates from a small set of kernel-level measurements to predict end-to-end latency, throughput, power, and cost for realistic multi-turn workloads. It explores parallelization strategies, hierarchical KV caching, PD/AF/PDAF disaggregation, and speculative decoding. We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation. We then use published specifications to simulate more than 100 types of commercially available and emerging accelerators. Our simulations identify a performance limit for clusters built from a single hardware type today, which we call the homogeneity wall. Heterogeneous deployments can surpass this limit by assigning different devices to the serving stages they execute most efficiently.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15731v1' target='_blank'>HeteroLLM: Efficient Deployment Framework for Fine-grained Disaggregated LLM Inference</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Zifan He, Rui Ma, Yang Wang, David Sun, Jason Cong</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 19:44:45</h6>
+<p class='card-text'>Long-context techniques in agentic LLM workloads, such as sparse attention, retrieval-augmented generation (RAG), and recurrent models, introduce computational heterogeneity across fine-grained sub-computations, while emerging systems pair dense, compute-centric hardware (e.g., GPUs) with dataflow, SRAM-centric hardware (e.g., FPGAs). This motivates fine-grained disaggregated inference beyond the prefill-decode separation. Prior work demonstrates its potential, but relies on manual deployment that requires a significant amount of device-specific code, making it challenging to integrate into LLM serving frameworks and limiting it to specific heterogeneous systems. We present HeteroLLM, a framework that automates this deployment with (1) a Memory Processing Pipeline (MPP) programming abstraction for development with a Pythonic interface for deployment, (2) a modeling- and profiling-guided explorer that finds the optimal mapping while reducing unnecessary development, and (3) a unified runtime that dynamically schedules across devices. Compared to manual deployment, HeteroLLM requires $3.5\sim 63\times$ fewer lines of code while maintaining or improving the performance. It generalizes across three levels of integration, achieving up to $1.66\times$ speedup and $1.17\sim2.70\times$ energy reduction over GPU-centric baselines on a PCIe-connected GPU-FPGA system, up to $2.5\times$ speedup on Ethernet-connected AWS G6E + F2 instances, and up to $1.14\times$ speedup on the AWS Trainium heterogeneous ASIC.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15709v1' target='_blank'>Loom: Workflow-Aware Network Scheduling for Agentic LLM Pipelines</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Mingyu Kang, Seoyun Yun</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 19:22:45</h6>
+<p class='card-text'>Large language model (LLM) workloads are shifting from single, monolithic inference requests toward agentic pipelines: directed graphs of many smaller model calls, tool invocations, and key-value (KV) cache transfers that cooperate to solve a single task. This shift changes the traffic that arrives at the datacenter fabric. Instead of a small number of large, long-lived training flows, an agentic task produces a burst of short, request-response flows whose latencies compose along a dependency graph, so that the slowest flow on the critical path gates the entire task. We argue that the network layer is now a first-class bottleneck for agentic serving, and that it is the wrong layer at which to remain semantics-blind: today's congestion control, transport, and in-network scheduling treat a packet on a user-facing reasoning chain identically to a packet from a discarded speculative branch.
+  We present Loom, a workflow-aware network scheduling system for agentic LLM pipelines. Loom introduces a thin interface that exposes the workflow dependency graph--already materialized by the agent orchestrator--to the fabric, and uses it to (i) prioritize flows on the estimated critical path, (ii) schedule KV-cache transfers against the deadlines of their consuming decode steps, (iii) preempt or deprioritize speculative and exploratory branches, and (iv) route to keep critical-path transfers out from behind background elephants. On an 8xH100 testbed and in simulation, we first show that network-attributable time reaches 33-41% of workflow makespan in the small-model and cross-cluster regimes the field is moving toward, and then show that Loom reduces p99 workflow completion time by up to 56% versus a flow-fair baseline and 36% versus the strongest coflow scheduler, while leaving end-task accuracy statistically unchanged.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15488v1' target='_blank'>On the science of autonomous research and discovery I</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Tianze Jiang, Dayal Singh Kalra, Dhruva Karkada, Ethan Lake, Noam Levi, Boris Shigida, Sanae Lotfi, Andrey Gromov</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 18:59:03</h6>
+<p class='card-text'>We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoretical models and realistic experiments (frontier LLMs hill-climbing real optimization tasks in a simple harness loop). Our theoretical model allows us to measure the dependence of performance on details of the task and agent, monitor the idea diversity of solutions, and tune the task structure from fully sequential to fully parallelizable. We (empirically and theoretically) find that continual learning monotonically increases up to a certain time and compute scale, after which it saturates and switches to an extremal value behavior, where growth is driven by generation of novel ideas. Looking into where fresh ideas are generated, we define core diversity metrics that allow us to measure diversity collapse and cluster ideas into identifiable families. Finally, we characterize multiagent acceleration by a tradeoff between computational cost and time and show that compute efficiency and acceleration exhibit a power law scaling with the agent count. In our synthetic model, we find that a tuned single agent is almost always more compute efficient than a multiagent team, while the computational cost of acceleration from parallelization depends on the communication pattern, agent strategy, and the task.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15411v1' target='_blank'>From Predicting to Deciding:A Causal Agentic Framework for Conversational Intervention Analysis in Retail</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Sourish Dey</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 18:15:47</h6>
+<p class='card-text'>Large language model (LLM) agents are increasingly used as natural-language interfaces to business data, but the analytics they call are usually predictive rather than interventional. Business questions such as "which lever should I pull, and by how much?" cannot be answered reliably from historical correlations: a promotion timed around a holiday can look more effective than it really was. We present a framework that couples causal inference with a conversational agent, so a non-technical user can ask such questions in plain language and receive an answer grounded in estimated cause and effect. An inference layer estimates how an intervention's effect varies across contexts and turns this into a confidence-qualified recommendation, while an agentic layer interprets the question, calls the right analysis, and audits its answers. On a large public retail dataset, two markdown levers each show a significant average effect, but neither survives further testing: one fails a fixed-effects check, and the other is not corroborated by an independent backdoor estimator. The estimated effect is therefore specification-dependent, compounding individual-level heterogeneity. The framework's checks behave largely as intended, separating a genuine effect from a spurious one only where the evidence supports it. Two further results extend beyond this system. First, an evaluation methodology pairing causal refutation with golden-set, ablation, and adversarial testing, reported with null results and bugs intact. Second, LLM-as-judge groundedness scores did not move when two real tool-level bugs were present, showing that a common automated evaluation practice can miss the correctness failures that matter most. This applied contribution offers a reproducible template for moving from descriptive dashboards toward responsible conversational decision support.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15388v1' target='_blank'>cognition: Neurosymbolic Foundation for Trustworthy Autonomous Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Shiwali Mohan, Nate Derbinsky</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 17:57:29</h6>
+<p class='card-text'>Large language models (LLMs) have enabled agents to handle complex, real-world interaction, yet they remain unreliable on tasks that require multi-step reasoning under strict rules: accuracy degrades as complexity grows, outputs vary from run to run, and decisions cannot be audited. Neurosymbolic AI address these failures by pairing LLMs with explicit representations and symbolic reasoning, and have achieved strong results in domains from law to planning and optimization. We present \cog, an open Python framework that builds on these successes to provide an \emph{integrative} agent architecture, in which designers combine several modes of neurosymbolic reasoning within a single agent. LLMs and symbolic reasoning play complementary roles: LLMs interpret and generate natural language by translating it to and from typed domain objects, while symbolic components make decisions and reason deterministically. We demonstrate the generality of \cog with six agents spanning health-data de-identification, combinatorial problems, legal eligibility validation, policy-compliant incident triage, payments policy enforcement, and logistics price quoting. On de-identification, a \cog agent with a local 20B-parameter model outperformed an LLM-only agent using Claude Sonnet~5.5 in every run. On the combinatorial problems, \cog agents solved every instance within seconds on a CPU, whereas GPT-5.5's accuracy declined with complexity and its latency grew to minutes.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15369v1' target='_blank'>Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Di Zhu, Zihan Chen, Lei Nico Zheng</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 17:46:54</h6>
+<p class='card-text'>Recursive collective intelligence (RCI) is the collective counterpart of recursive self-improvement: a group of large language model (LLM) agents is trained on its own verified discussions, generation after generation, and its accuracy on tasks with distributed information rises without answer labels. We ask what such a multi-agent system learns. We rebuild the RCI chain of He et al. (2026) with a 4B model and low-rank adapters on one consumer GPU, run four generations in two independent lineages, and write group accuracy as a sum over the number of private facts available to an agent. The distribution of available facts measures sharing, accuracy at a given number of facts measures reasoning, and 7,326 runs let us measure both. (1) Sharing improves in every generation: the share of runs with every private fact stated rises from 0 to about 0.86, while accuracy reaches 0.80 after one generation and gains only 0.03 in the next three. (2) Reasoning does not move: on HiddenBench an agent with every fact available is right 0.84 to 0.89 of the time in every generation, and one curve per lineage reproduces the accuracy of all eight trained models within 0.03. With that curve fixed, accuracy under RCI is bounded by 0.86 to 0.87, below the 0.92 of one agent given every fact. (3) One generation of RCI is worth two extra copies of every fact, and a model of transmission and integration predicts accuracy at each level of redundancy: training makes facts arrive, and an arrived fact is used about four times in five. (4) Recursion needs the group's latest output: continuing on the untrained model's output loses sharing and costs 0.10 to 0.14 in accuracy at the third generation. On hidden-profile tasks, RCI removes a communication failure and leaves the reasoning of the members where it was: the recursion compounds the behaviour that its check rewards, and the base model's reasoning caps accuracy.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15352v1' target='_blank'>Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Jiaji Deng, Hao Chen, Yue Wu, Zhaoyang Liu, Bolin Ding</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 17:36:59</h6>
+<p class='card-text'>Large language models (LLMs) are increasingly deployed as robot-use agents that directly control physical robots. However, most existing embodied benchmarks evaluate only isolated tasks, neglecting continual human interaction, persistent physical state, and cross-day self-improvement.
+  To address this gap, we introduce Robot Daily Exam (RDE), a benchmark in which an agent works 10 consecutive workdays in each of six realistic workplaces: Home, Office, Hospital, Library, Restaurant, and Supermarket. Each workplace includes a stateful user simulator that models daily routines and human-robot collaboration. Agents must operate continuously across workdays and distill interactive feedback into reusable workspace notes and control code, which tests their ability to self-improve in physical environments.
+  We evaluate frontier multimodal large language models (MLLMs) using the same Codex harness. Our main findings are threefold: (1) In the low-level motor-only (motors) mode, GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%) substantially outperform all other models (0.3%-6.6%), and the top five models all achieve positive cross-day gains (+1.9%-6.1%). (2) Cross-day memory yields consistent improvements across model tiers (+13.2%); keeping workplace constraints as hidden context lowers Day 1 scores relative to upfront disclosure, but interactive feedback drives richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10. (3) Using the user simulator as a verifier closely tracks physical verification in overall model rankings, yet systematically overestimates subtask completion, underscoring the need to decouple dialogue feedback from physical verification.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15333v1' target='_blank'>Multiplicity Amnesia and Paralysis in LLM Data Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Peter S. Eldridge, Mateusz Faltyn, Minh Nguyen</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 17:19:37</h6>
+<p class='card-text'>LLM agents with SQL access to data warehouses test many subgroup hypotheses and report the most striking. We study two failure modes: unassisted agents lost count of their tests and reported noise (multiplicity amnesia), while some prompted to be rigorous over-corrected and reported almost nothing (multiplicity paralysis). We compare a statistician prompt, stratified statistics, and SignalGuard, a ledger that counts every hypothesis the database evaluates and certifies findings against the correlation-adjusted breadth of the search. In two pre-registered studies (328 sessions, four frontier models) on synthetic credit warehouses with known ground truth, unassisted agents reported spurious subgroups in 18 of 28 null-warehouse sessions, against 0 of 28 for both SignalGuard and a prompted statistician (one-sided Fisher p = 6.2e-8); the statistician recovered 13.9% of planted signals, SignalGuard 55.6%. The safety gap replicated on new seeds (21 vs. 4 of 28; p = 4.6e-6). A statistician with a Benjamini-Hochberg procedure and the same statistics but no ledger was about as safe (6 of 28) and recovered more signals (69.4% vs. 57.2%). A third pre-registered study ran both protocols with two local open-weight models (656 sessions). Unassisted agents reported noise in 111 of 112 null sessions; for the primary model, Gemma 4 31B, SignalGuard reduced this to 4 and 5 of 28. It was safer than a statistician with the same statistics (5 vs. 15 of 28; Holm p = 0.017), though the arms also differ in prompt, and no safer than a prompted statistician under the Study 1 protocol (4 vs. 4 of 28). Amnesia was robust across models and studies; paralysis depended on model and prompt. For the frontier models, most protection came from a procedural prompt with correctly stratified statistics, and the pre-registered tests did not show added value from session-level accounting.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15329v1' target='_blank'>Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Martin Bichler, Philip Hierhager, Kassian Köck, Fabian Pieroth</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 17:17:39</h6>
+<p class='card-text'>Large language model (LLM) agents are entering algorithmic pricing. We study specific LLM deployments, each defined by a model, an objective prompt and a market-history format, in repeated Bertrand duopolies with homogeneous goods, and ask three game-theoretic questions. First, would firms choose them? We estimate a game in which firms choose among twelve pricing algorithms, four deployments and eight tuned standard methods, and compute all its Nash equilibria. Replacing a standard method by Gemini reading period-by-period histories (GR) raises profit significantly only if the replaced method is a rule-based repricer. Yet GR is a best reply to itself, and mutual adoption is the unique equilibrium of the estimated game. Making GR available raises the equilibrium price elevation, the realized share of the monopoly markup, from 0.35-0.39 to 0.88; under resampling, GR is played in some equilibrium in every replicate, while uniqueness holds in 43%. Second, do the agents punish deviations? Forced price cuts from identical logged states reveal a one-period matching response that deters a cut only for discount factors of at least 0.9; agents reading summaries of the same data do not respond. Third, do they unravel? Given full market rules and an announced end, agents first undercut the monopoly price one or two periods before the end in 78 of 80 runs, at every tested horizon from 2 to 300, although backward induction prescribes marginal-cost pricing. Told that the rival is the same model, they hold the monopoly price through the last period in 57 of 60 runs; we show that, against a rival expected at the monopoly price, this is a best reply only under beliefs in which the rival's price depends on one's own, such as near-certain mirroring.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15301v1' target='_blank'>Shared roots, national divides: Mapping the commercial data supply network for large language models</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Haolang Zhao, Yunbo Long, Alexandra Brintrup</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:58:57</h6>
+<p class='card-text'>The structure of data supply chains for large language model (LLM) developers has not been analysed, limiting our understanding of critical dependencies in LLM supply chains. We reconstructed the commercial supply network from multiple public sources to assess risks from shared dependence and trace cross-border sourcing patterns. In our framework, research agents actively traced supply ties from both developers and suppliers, guided by an initial ontology of entities and relationships derived from a systematic scoping review of 341 works. We then applied ontology-based extraction, hierarchical attribution, entity resolution and independent source verification to the retrieved evidence, identifying 1,950 typed supply relationships among 1,386 nodes. These transactions yielded the first network-wide map of the main flows of data, annotation labour and models. Network analysis showed that leading developers, including OpenAI, Google and Anthropic, shared direct data and labour suppliers more extensively than expected given the number of trading partners on each side. Faulty inputs at a shared supplier could thus affect several LLMs, and contamination could spread downstream via model reuse. Community detection without geographic labels revealed clusters along national lines, the two largest centred on US and Chinese firms. Domestic labour and in-house or equity-linked sourcing were more common in mainland China, while US developers relied more on independent suppliers and overseas labour. Among the main communities, direct ties between US and Chinese firms were sparse. US firms mainly provided model access to Chinese buyers, while Chinese firms mainly supplied data or annotation to US buyers. The network not only offers a system-wide view of commercial data supply, its shared risks and geopolitical structure but also gives regulators a tool to set priorities and choose oversight methods.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15274v1' target='_blank'>Authorizing Agent Tool Calls on Clean Model State</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Xu Zheng, Shouwei Gao, Chao Shi, Zhuomin Chen, Weidong Zhu, Wenqian Dong, Mo Sha, Wei Cheng, Dongsheng Luo</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:39:27</h6>
+<p class='card-text'>Large language model (LLM) agents read emails, documents, and web pages written by third parties, and then call tools, such as sending email or transferring money, with the user's authority. Instructions hidden in that content, known as indirect prompt injection, can turn these tool calls against the user. Defenses built into agent frameworks add the framework to the trusted computing base, and their rules force a hard choice. They block valid calls after the first untrusted read, ask the user about every call, or let a model judge each call over text the attacker controls.
+  We observe that a tool call can be authorized on the model state from before the session read any untrusted data. Untrusted data may shape when the agent acts and what it writes, while the targets of a call, such as an email recipient or a file path, can be checked against the user's request alone. We build Escrow, a reference monitor in the LLM serving layer below untrusted agent frameworks. Escrow tags every input token with its source and holds each side-effecting call once the session has read untrusted data. It runs the call when a fork of the clean state names the same targets, and asks the user otherwise. The checks use token-level calls that serving engines already provide, so one controller runs unchanged on stock SGLang, vLLM, and llama.cpp. Optional engine extensions keep the clean state in GPU memory without deadlocks under memory pressure and let auditors replay each release decision.
+  On the AgentDojo and AgentDyn benchmarks, including adaptive attacks, Escrow completes as many tasks as asking the user about every call, runs no attacker-supplied target without approval, and asks the user 15% to 19% less often. While the saved state fits in GPU memory, its throughput stays within 12% of the strongest tuned serving baseline.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15271v1' target='_blank'>Cooperation Bench: Tools Are Easy, People Are Hard</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Razvan-Gabriel Dumitru, Tu Trinh, Edgar Arakelyan, Kelvin Luu, Rohit Agarwal, Andrew Liu, Isaac Ng, Mateusz Cikowski, Revan Aleti, Renxiong Wang, Nikhil Thakur, Kai Hackney, Alexander Schwartzman, Judah Engel, Christina Ba, Minglai Yang, Christopher Wang, Chen Yang, Guangze Luo, Soham Dinesh Tiwari, Vaibhav Shah, Pablo Paniagua, Tejas Polakam, Mark Kejian Shi, Sunjie Hou, Mohamed Elfeki, Andrew Park, Yuan Xue, Daniel Yue Zhang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:37:57</h6>
+<p class='card-text'>An agent can get every tool call right and still fail the job. Large language model (LLM) agents are starting to take on office work for enterprises, such as reading mail, updating records, and drafting documents, yet existing benchmarks mostly grade whether an agent can handle its tools. This work is done with other people, and that is the hard part: asking the colleague who knows, waiting for the one who decides, and telling those who are affected. We introduce Cooperation Bench, a benchmark that grades these three things in tasks where an employee is away and leaves one request behind. The agent takes over the employee's accounts and has to finish the job with live colleagues who take a few minutes to reply and hold information the agent can learn only by asking. The workplace does not stand still, as the clock runs at real speed and new messages arrive while the agent works. Cooperation Bench has 75 tasks, 25 public and 50 private, set in one simulated property-management company with 11 office services and 287 tools. The work is long, with a median of 217 tool calls and up to 2,449 in runs that pass, and 5,557 in the longest run of all. We evaluate twenty-two models from twelve providers over three runs per task, and the best model solves only 38.7% of the tasks reliably. Models fail in three ways: they do not ask, they do not wait, and they do not tell. In 69 of the 75 tasks, not asking is the most common of the three. The two leading models score almost the same and fail differently, with Claude Fable 5.2 mostly not asking and GPT-6.2 Astra mostly not telling. We release the 25 public tasks on Hugging Face at https://huggingface.co/datasets/ScaleAI/cooperation-bench.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15270v1' target='_blank'>Verifying Distributed Systems with Self-Checking Workloads</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Upamanyu Sharma, Joseph Tassarotti, M. Frans Kaashoek, Nickolai Zeldovich</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:37:49</h6>
+<p class='card-text'>Formal verification can establish the correctness of a distributed system across all executions, including concurrency, crashes, and network failures. While modern LLMs can write formal proofs with little human effort, formulating the right top-level theorems for complex systems remains challenging. We propose formulating correctness theorems for distributed systems using self-checking workloads (SCWs): executable programs that drive a system with client operations and assert end-to-end correctness properties, such as linearizability, on the results. Unlike traditional formal specifications, SCWs are as easy to write and understand as end-to-end tests, yet proving that an SCW never fails guarantees correctness across all concurrent interleavings, crashes, and network failures.
+  Holt is our framework for using AI agents to automatically construct machine-checked proofs of SCW safety for Go distributed systems. Using Holt, we verified correctness properties for nine open-source production and research systems, including linearizability of etcd's production Raft library. Proving these theorems required several code changes to the systems, some of which have since been adopted by their developers.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15265v1' target='_blank'>Graph-Coupled Cyber-Operations Planning: A Colored Petri-Net Planner over a Property-Graph Operational Memory</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Kristina Bodeman, Mattias Gaalnander, Dalton Duvio, Marko Orescanin</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:35:22</h6>
+<p class='card-text'>Planning red-team operations requires choosing actions from incomplete and changing observations. We present SPELL, an agentic software system for supporting authorized cyber assessments, and study its planning and operational-memory subsystem. A Colored Petri Net plan-space graph declares capability requirements and possible outcomes; a schema-driven property graph records target knowledge. Typed capability tokens connect them. Deterministic routines check bindings, search category-level dependencies and process observations, while large language models (LLMs) support extraction, candidate selection and runtime decisions. We formalize witness preservation and a category-reachability bound under explicit assumptions. Separate component studies examine catalog regression, extraction, coordination and planning. Historical LLM planning agreement ranges from 32% to 68% against an enumerator-derived reference; it does not measure independently validated correctness. A separate 24-case finite diagnostic checks concrete task refinements and finds infeasible proposals from both the unchanged enumerator and GPT-4o. A recorded engagement illustrates the subsystem under a supplied workflow. The contribution is an inspectable interface between observations and planning. Production contract validation, preservation of bindings through execution and integrated temporal revalidation remain outstanding.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15236v1' target='_blank'>CCVABench: Evaluating Virtual Agents in Telecom Contact Centers under Standard Operating Procedures</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Zhijian Chen, Rui Huang, Antonio De Domenico, Jingxuan Li, Mohamed Sana, Xudong He, Judith Zhang, Fengkai Liu, Nicola Piovesan, Weiguo Tan, Xiaoqian Chai, Zhimeng Zhong</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:20:10</h6>
+<p class='card-text'>Contact centers play a role in connecting organizations with their customers and the introduction of LLM-driven Virtual Agents offers substantial commercial potential. However, customer service is fundamentally a complex multi-objective task: Virtual Agents must not only resolve customer requests but also adhere to established Standard Operating Procedures (SOPs). Existing benchmarks primarily focus on task completion, largely overlooking this crucial aspect of procedural compliance. To address this gap, we introduce CCVABench, a benchmark for measuring both task completion and SOP compliance in telecom contact centers. Each benchmark task combines one or more SOPs represented as directed graphs, a case-specific simulated customer, deterministic tools, expected tool-calls and conversational sub-goals. CCVABench evaluates agent interaction trajectory against discrete Tool-Call Requirements and continuous conversational Sub-Goal Requirements, enabling assessment of both task completion and adherence to customer service SOPs. The result of the experiment reveals significant compliance challenge for Virtual Agents and identifies different limitations of the agent. SOPs (in form of skills) and tasks are open-sourced.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15217v1' target='_blank'>OTKnow: Measuring Closed-Book Factual Knowledge of Operational Technology Devices in LLMs</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Gary Hahn, Samuel Hildebrand, Patience Yockey, Ethan Holland, Aaron Werth, Raymond Borges Hink, Sean Oesch</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:05:04</h6>
+<p class='card-text'>Before LLM-based agents can safely operate and configure operational technology (OT) devices, we need to measure their baseline knowledge about those devices from their training data alone. Existing benchmarks use closely related methodology or apply to a similar domain, but none of those reviewed combine closed-book recall of actionable OT device facts (settings, commands, point maps) with an oracle-RAG control condition. This study presents the OTKnow benchmark, consisting of 486 questions sourced from vendor and regulatory documentation across protective relays/meters, programmable logic controllers (PLCs), nuclear safety instrumentation and control, and drones. We ran the evaluation across eleven models, grouped into three tiers (small open-weight, mid, frontier), and under closed-book and oracle-RAG (the correct supporting passage supplied directly with each question) conditions. Closed-book accuracy for the best-performing models reaches 44-57% for all domains except PLC, which reaches 85%. The oracle-RAG condition improves accuracy, reaching 86-97% for every model overall. This shows that even small open-weight models can be competitive with frontier models when given the correct context. Because many OT environments are air-gapped and involve sensitive data, this finding supports small open-weight models that can be run locally as a practical option for OT agent deployments. However, the oracle-RAG results do not measure the accuracy of a particular retrieval implementation.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15197v1' target='_blank'>UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Jiazhi Mi, Zicong Hong, Jian Lin, Ye Yang, Jiawei You, Haodong Wang, Yi Xiong, Qianli Liu, Yangjia Hu, Bochao Wang, Song Guo</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 15:54:29</h6>
+<p class='card-text'>Conventional prefill-decode disaggregation separates phase computation but confines all key-value (KV) caches to decode-side high-bandwidth memory (HBM). Native sparse attention makes this capacity limit the main bottleneck: although it reduces per-step KV reads, the complete KV history must stay resident for future selections, saturating decode HBM well before compute. Existing approaches trade latency for capacity: data-parallel attention avoids tensor-parallel KV replication at the cost of higher compute and communication overheads, while host-memory offloading places slow PCIe transfers on the decode critical path. We observe that prefill and decode have complementary memory demands. Prefill GPUs use little HBM for active prompts and can offload prefix caches to host DRAM, leaving substantial HBM available to store decode KV for low-latency access over intra-node NVLink. Based on this observation, we present UnifiedKV, a cross-phase KV management system that decouples KV storage from decode parallelism. By co-locating paired prefill and decode GPUs within the same NVLink domain, UnifiedKV retains hot sparse KV pages on decode GPUs and pools cold pages in prefill HBM while keeping phase computation disaggregated. It introduces per-layer KV block management to decouple block allocation and reclamation across layers, capacity-aware scheduling to coordinate persistent decode KV with bursty prefill demand, and dual-granularity caching with an overlapped NVLink Switch retrieval kernel that hides remote fetches behind local attention. Across three frontier sparse-attention MoE models under long-context agentic workloads, UnifiedKV improves SLO-constrained goodput by $1.49\times$-$1.77\times$ over pure-HBM vLLM and $1.51\times$-$1.70\times$ over host-offloading HiSparse. Under stricter latency SLOs, UnifiedKV outperforms HiSparse by up to $5.30\times$.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15159v1' target='_blank'>Fairness in Cooperative Coevolution: Ownership, Order, and Share</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Shengchang Li, Hao Dai, Peilan Xu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 15:33:03</h6>
+<p class='card-text'>Many complex optimization problems decompose into coupled subproblems, and cooperative coevolution (CC) exploits this structure through decomposition and resource allocation. Contribution-based CC favors subproblems with high recent gains, although recent gain may underestimate delayed value that can disappear before it becomes observable. We use fairness in CC as an opportunity-protection principle with three dimensions: ownership, order, and share. On a constructed pseudo-Boolean family under blockwise single-bit local search with neutral acceptance, we show that self-ownership of a critical shared variable creates a scheduler-independent lock-in risk; topological victim-first sequencing protects acyclic cross-ownership under the stated defense and completion conditions; and, for the standard last-batch estimator and the broader score-dominance class analyzed, contribution-greedy scheduling requires $2^{Ω(n^{2/5})}$ evaluations, whereas a minimum-service scheduler reaches the optimum in $Θ(n\ln n)$ evaluations with high probability using an asymptotically vanishing protected share. Controlled experiments match the predicted mechanisms. On 186 public maximum-weight independent set instances, an order-aware portfolio scheduler improves the median objective by 1.14% over full-budget contribution-greedy. A case study on a large language model (LLM)-based multi-agent system further shows that minimum-service protection improves held-out performance over recent-gain allocation.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15113v1' target='_blank'>Authorization Is Not Enforcement: Provenance-Guided Value Control for Information Leakage in Multi-User LLM Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yuhang Wang, Zhenxing Niu, Haichang Gao</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 15:07:01</h6>
+<p class='card-text'>Multi-user large language model (LLM) agents exhibit a Refusal-Leak Paradox: they may explicitly refuse unauthorized requests while still leaking protected information, particularly in long-horizon multi-turn interactions. We find that agents can correctly recognize authorization policies, while leakage persists even when the correct decisions are explicitly provided during generation. We further investigate this gap through counterfactual historical interventions, holding the current principal, policy, and query fixed while varying only protected information from earlier authorized interactions. Our results demonstrate that protected historical information can causally influence responses to unauthorized principals despite correct decisions. We argue that the key challenge lies not merely in recognizing authorization states, but in ensuring that current access restrictions reliably constrain the influence of protected historical information on generation. We propose Policy-Gated Prefill Value Routing (PGVR), a training-free inference-time method that leverages trusted authorization policies and historical resource provenance to selectively gate cached Value contributions from unauthorized sources. We further introduce L-Muse, a long-horizon evaluation protocol for access control in persistent multi-user interactions. Experiments show that PGVR substantially reduces disclosures of predefined private content while maintaining authorized-task utility.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15051v1' target='_blank'>GENIE: Letting Coding Agents Out of the Bottle for Hardware Design</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Maximilian Jakob Heer, Andrei Girjoaba, Yongjun He, Luhao Liu, Benjamin Ramhorst, Gustavo Alonso, Jonas Dann</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 14:21:59</h6>
+<p class='card-text'>FPGAs are used in datacenters, scale-up machines, as Smart-NICs and accelerators, and to prototype hardware designs. Yet, in spite of their widespread use, programming them requires deep hardware expertise and remains a difficult task. While LLM-based coding agents are increasingly automating the development of system software, hardware presents a far larger design space governed by strict multi-objective constraints requiring throughput, timing closure, resource fit, and host compatibility simultaneously. We hypothesize that shells and agents are complementary: the shell confines the design space to a small set of predefined interfaces, and the agent builds the application logic against them. To test this idea, we present GENIE, an agentic system that raises the level of abstraction from standardized hardware interfaces to plain-English application intent, turning behavioral descriptions into deployable accelerators. Built on the open-source Coyote v2 shell, GENIE pairs interactive specification disambiguation with a sandboxed design loop that uses shell-accurate simulation and data-rich performance feedback to iterate toward designs that are correct, fast, and compatible out of the box with existing software stacks. We evaluate GENIE on four typical datacenter tasks with open- and closed-weight models, vendor-native and open-source agent harnesses, and both RTL and HLS as implementation languages. Across 75 design sessions with Claude models, 91% delivered an accelerator that works correctly on the FPGA and 72% came within 10% of the throughput target, for at most a few tens of dollars per session. GENIE thus makes hardware specialization a routine design decision rather than a multi-year engineering effort.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.14970v1' target='_blank'>Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Aswin Chandrasekaran</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 13:30:21</h6>
+<p class='card-text'>Most Speech-LLMs inject audio features into the language model's input embeddings (layer L=0) and train over thousands of hours of speech. We show that injecting just 3 to 8 layers deeper inside a frozen LLM is dramatically easier--both with zero gradients and under 2 USD of end-to-end distillation.
+  Stage 1 (zero gradients): Across four frozen 4-bit LLMs (Qwen3.5-4B/2B, Qwen3-4B, Llama-3.2-3B), closed-form Ridge regression fails at L=0 (6.7-23.3% QA) because token embeddings are a discrete lookup table, yet jumps to 76.7% spoken QA at L=3 of Qwen3.5-4B in 2.42 s on a laptop (p=3.5e-8), beating a 30-epoch L=0 MLP by +66.7 pp. Pure LibriSpeech audiobooks (0 TTS) yield 73.3% QA and 80.0% Word F1, with 0.0 pp QA drop at +10 dB pink noise.
+  Stage 2 (46 MB bridge): Wrapping frozen L=3 Ridge inside a 17.68M-parameter 12.5 Hz Conv+Transformer bridge and training with Text-Teacher Logit KL Distillation (~2.5 hrs on one L4 GPU, ~2 USD, ~35 hrs speech) beats an identical L=0 bridge by +50.0 pp Spoken BFCL-v3 Pass@1 (52.5% vs. 2.5%; 5.7x lower KL). Direct L=3 beats a full Whisper-turbo cascade on BFCL Function (77.1%) and Argument Accuracy (70.2%) while running 369 ms faster, and beats VoiceChat-11B by +19.5 pp Pass@1 / +26.0 pp Arg. Zero-Whisper-decoder Self-Echo raises 6-subset VoiceBench by +22.8 pp to 51.3% (100% AdvBench). Wrapped in macOS kernel VoiceProcessingIO AEC (100% bare-speaker barge-in recall vs. 0% for neural L=4 AEC), the full Pure-MLX agent runs locally in 3.15 GB MLX memory with async tool calling and no ASR decoder.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'></script>
+</body>
+</html>
