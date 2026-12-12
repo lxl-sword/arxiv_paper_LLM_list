@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>LLM-planning - 2026-12-12</title>
+<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'>
+<style>
+body {
+font-family: 'Roboto', sans-serif;
+background-color: #f5f7fa;
+padding: 20px;
+}
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.card-title {
+    font-weight: 700;
+}
+.card:hover {
+    transform: scale(1.02);
+    transition: 0.3s ease-in-out;
+}
+</style>
+</head>
+<body>
+<div class='container'>
+<h1 class='text-center my-4'><i class='fas fa-book'></i>LLM-planning - 2026-12-12</h1>
+<div class='row'>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.17231v1' target='_blank'>Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Akshat Pandey, Aryan Jain, Sarwari Mallela, Mohith Kotiya</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 18:13:41</h6>
+<p class='card-text'>Tool-calling agents let language models act through external APIs and are now used in many assistants and automation pipelines. Existing works improve tool planning by adding a large reviewer model that checks every provisional call, or by structuring the problem with graphs and search-based methods. These approaches have two problems. They are costly, because they run a heavy model on every call, even for simple tasks that a small model could handle. They are also not deterministic: an LLM reviewer can hallucinate, so it may approve a wrong plan or break a correct one, and the outcome cannot be predicted in advance. We propose a JEV-based architecture that adds certainty to planning at lower cost. A Qwen3-4B[17] planner writes a typed intermediate representation (IR) with explicit data references, return types and a safe/danger tag; JEV, a decision-only verifier that returns label probabilities and is applied with a fixed threshold, screens the plan before execution and each step after it; and a 27B editor and judge run only when JEV flags a problem. We compare with Reinforced Agent (GPT-4o with an o3-mini reviewer) on BFCL. On BFCL Non-Live, our 4B planner matches the reviewer system (91.2 vs. 91.8 relevance, and above the 90.9 of GPT-4o alone) while using 9.5x fewer reviewer calls, 19x less harm (0.6% vs. 11.7%) and a 2.9x higher help : harm ratio (9.1:1 vs. 3.1:1). LoRA tuning raises relevance to 94.9, and typed IR is broken less by the reviewer than a graph plan (help : harm 9.1:1 vs. 3.7:1). Similar performance is seen on TaskBench and τ2-bench. Typed plans with selective, probabilistic verification thus match a large reviewer at a fraction of the cost.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16988v1' target='_blank'>AutoPhysicist-T: An Evidence-Guided Agentic Workflow for Theoretical Physics</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Xun Chen, Stefano Nicotri</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 16:01:29</h6>
+<p class='card-text'>We present \AutoPhysicist{}, a large language model (LLM)-based workflow designed to make the evidence behind theoretical physics claims traceable from the research question to the manuscript. Starting from a \TeX{} source package, a PDF, or an arXiv identifier, it builds a literature context through bounded retrieval from arXiv and INSPIRE-HEP. It records the research question, assumptions, closest applicable prior work, and the minimum evidence required to assess the proposed contribution. Its 25 stages cover research planning, derivation, data acquisition and computation where applicable, evidence synthesis, manuscript preparation, and review. The workflow retains source materials, intermediate artifacts, and execution records. Evidence Synthesis links proposed claims to the material examined and results obtained, identifying outstanding checks. Depending on the evidence, the output may be a paper draft, an exploratory manuscript, or a research report. For completed runs, Final Report summarizes deliverables, support for retained claims, and open questions. The application supports interactive operation, automatic progression under a budget, and bounded recovery from selected technical failures. We evaluated the workflow in two end-to-end case studies in holographic QCD, on baryon-number susceptibilities and longitudinal vector-meson modes. Each run produced an exploratory report documenting the checks performed, the conclusions they support, and remaining open questions. Scientific output quality depends on the model, available sources, and checks performed. Model-assisted reviews document the basis for their conclusions but do not replace independent scientific assessment. The software is licensed under the GNU General Public License, version~3 or later.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16953v1' target='_blank'>Reliability Must Be A Protocol-Level Requirement of the Agentic Web</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Vishesh Narayan, Faizan Wajid, Ashok Agrawala</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 15:40:47</h6>
+<p class='card-text'>Reliability is a core but currently unsatisfied requirement of the Agentic Web, the emerging ecosystem of LLM-powered agents coordinating via standardized APIs such as MCP and A2A. Prevailing agent communication protocols adopt stateless, request-response interaction models that cannot prevent false commitments: cases where an agent confidently commits an incorrect answer after receiving a semantically corrupted tool response that passes transport-layer validation intact. Because such corruption is invisible to the protocol, output verification is required independently of model intelligence. To examine whether a session-layer design can address this gap, we implement the Agent Contract Protocol (ACP), a proof-of-concept protocol built on three primitives: persistent context handles, structured error signaling, and deterministic task bounds. We evaluate ACP against MCP across four published benchmarks: APPS (code generation), InterCode-Spider (multi-turn SQL), SWE-bench Verified (software engineering), and TravelPlanner (constrained planning) under controlled semantic noise injection at the tool-output level. Across all benchmarks and noise levels ($ε\in [0.0-0.6]$), ACP achieves an FCR of 0.000: no committed output fails the execution oracle. MCP, lacking protocol-level verification, achieves FCR of 0.27-1.00 depending on task difficulty, even at zero injected noise. These results hold across three model families: OpenAI (GPT-4o-mini), Anthropic (Claude Haiku 4.5), and Google (Gemini 2.5 Flash), confirming that the reliability gap is structural, not capability-dependent. More capable models achieve higher task completion rates under ACP, demonstrating that the protocol channels capability rather than suppressing it.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16809v1' target='_blank'>FleetClaw: An LLM-integrated coordination layer to increase operator situational awareness for heterogeneous robotic fleets with multimodal data sources</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Rabea Rogge, Ahmed Abdelgayed, Erik Liu, Markus Fossdal, Awa Tendeng, Karoline Barstein, Asgeir J. Sørensen, Martin Ludvigsen</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 14:09:56</h6>
+<p class='card-text'>To understand the ocean on a global scale, its vastness and complexity call for coordinated robotic fleets capable of gathering and interpreting diverse data streams in real time. Such heterogeneous fleets combine not only different types of vehicles but also multimodal sources of data. However, human operators are still in the loop to meaningfully combine the information for situational awareness as a basis for decision-making at all levels, from path-planning to mission assessment. This work proposes a coordination framework integrating large language models to raise the abstraction level of human involvement. We present a dual-layer architecture: (a) a coordination layer that synthesizes vehicle states and sensor data into a unified fleet representation, and (b) a retrieval-augmented orchestration layer centered on large language model agents that integrate fleet and context data sources and apply signal temporal logic verification to proposed missions. Together, these layers are designed to achieve real-time situational awareness across heterogeneous fleets, enabling both agent and human reasoning over the complete fleet state. To lay the groundwork for a generalizable assessment, we further present an evaluation approach that integrates both human and system parameters. The framework is evaluated in a two-week field campaign in Frohavet, Norway, with a robotic fleet consisting of six vehicles of three different types.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16696v1' target='_blank'>NiCoRec: Numeric Inter-Model Consistency Recovery via Semantics-Preserving Planning</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Bowen Jiang, Weixing Zhang, Jialong Li, Anne Koziolek</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 12:59:43</h6>
+<p class='card-text'>Software systems are often described by several models, kept in different tools, that must stay consistent, for example, the total mass in a satellite system's design model must not exceed the bound in its requirements model. A broken constraint needs a repair: a short sequence of model operations that restores it. After each operation, however, the tools run their own consistency rules, which can change the values being repaired. We encode repair under these rules as a task for a standard numeric planner, so that the planner decides the repair. We prove that, if the encoding is faithful and the rules' execution order does not matter, the plans are exactly the valid repairs, the cheapest plan gives the cheapest repair, and a task without a plan has no repair. NiCoRec reads the model files with hand-written adapters or a large language model (LLM), writes the planning task with a deterministic encoder or LLM encoders, and replays every plan. On four modelling frameworks, NiCoRec is correct in all 60 repair tasks with adapters and the deterministic encoder and in 98% with LLM encoders; from raw model files plus the engineer's operations, with three LLMs, it is correct in 87% with LLM encoders and 81% with the deterministic encoder, against at most 28% for LLM-only baselines. The deterministic encoder needs no LLM but new code for new constructs; the LLM encoders handled 16 further semantic features but are limited by output length. In an exploratory comparison, LLMs used as planners returned longer repairs or ignored rule effects.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16265v1' target='_blank'>Equations, Not Networks: LLM-Written Robot Models for Data-Efficient Control from One Video</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Maxim Mednikov, Oren Gal</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 07:31:43</h6>
+<p class='card-text'>Robot controllers are typically trained either in a high-fidelity physics simulator or through extensive online interaction with the physical system. We investigate a third approach in which a large language model (LLM) observes a short demonstration video and writes a compact, differentiable physical model of the robot as equations in code. The model's physical constants are identified from a few short trajectories on the target robot, after which standard controllers (reinforcement learning or sampling-based planning) are trained or run inside the resulting surrogate. Reusing initial equations and recordings from earlier tasks, the same framework also supports behavior extrapolation from a single-sentence description without a video. To isolate the effect of the dynamics model, every other component (reference trajectory, reward or planner, hyperparameters, and evaluation) is frozen per task and shared across all methods. Across 6 locomotion and manipulation tasks on a simulated Unitree Go2 quadruped and a Franka Panda arm, controllers using the LLM-written models achieve median scores of 0.80-1.00, compared to 0.86-1.00 for the same controllers trained in the true physics simulator. They require 3.0k-37.5k environment steps on the target robot, whereas model-free reinforcement learning in true physics requires 88M-610M steps to match those scores (16,521 to 65,132 times fewer steps). As an ablation, a neural-network dynamics ensemble fitted to the exact same recordings and paired with the same controllers scores at most 0.02. Although the neural network fits the recorded data more closely, its out-of-distribution (OOD) prediction error grows sharply on states visited during closed-loop execution, while the equation-based model degrades little.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16214v1' target='_blank'>FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yifei Liu, Junbin Pan, Juntong Wu, Junyi Chen, Haiyuan Zhao, Xiaoxu Chen, Weihang Chen</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 06:36:18</h6>
+<p class='card-text'>Recursive self-improvement (RSI) enables LLM agents to automatically optimize LLM serving engines across kernels, schedulers, and parallel topologies, unlocking substantial throughput and latency gains. However, existing RSI frameworks fail to scale this optimization: serial loops advance one round at a time, statically bound parallel agents leave GPUs idle during LLM decision bubbles, and stateless accelerator pools trigger frequent engine restarts across heterogeneous serving configurations. Consequently, tuning a single deployment stretches into multi-day cycles with severely underutilized GPUs, failing to keep pace with rapid model and workload releases.
+  We present FleetRSI, the first disaggregated RSI system that separates agent exploration from GPU execution to achieve two-sided scaling across both agent concurrency and GPU capacity. To scale orthogonal exploration without centralized dispatch bottlenecks, FleetRSI decouples trunk-level macro planning from snapshot-pinned local optimization, steering concurrent agents along distinct directions without disruptive mid-flight resynchronization. To overcome serial trunk verification, FleetRSI speculatively validates queued candidates along a gain-ranked, load-adaptive prefix chain, accelerating verified, monotonic trunk evolution without stalling the GPU pool. To prevent frequent engine restarts across mixed requests, FleetRSI models GPU groups as stateful entities -- bare GPUs or resident engines -- with affinity batching, maximizing warm engine reuse as cluster capacity scales. Evaluated on production LLM serving workloads scaling up to 128 agents and 64 GPUs, FleetRSI sustains up to 86% GPU pool occupancy, scales verified evaluation throughput by up to 55x, and reaches target serving throughput 1.58x faster than statically bound multi-agent RSI while outperforming stock SGLang by 35.9% within one hour.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16212v1' target='_blank'>IRSTD-Agent: From Visual Perception to Interactive Cognition of Infrared Small Targets</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yimin Fu, Songbo Wang, Baicheng Pan, Shangke Ouyang, Zhunga Liu, Michael K. Ng</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 06:34:49</h6>
+<p class='card-text'>Infrared small target detection (IRSTD) aims to accurately identify targets embedded in complex backgrounds from infrared images. However, existing IRSTD methods typically remain confined to perceiving target locations and morphology from visual inputs, with limited capability for semantic interpretation of the detected targets. Moreover, current perception paradigms generally follow a static output formulation, but fail to support adaptive analysis and reasoning in response to diverse task requirements. To overcome these problems, we propose IRSTD-Agent, a novel agentic IRSTD framework that extends conventional visual perception toward interactive cognition of infrared small targets. Specifically, IRSTD-Agent employs a joint perception module to provide reliable visual-linguistic observations that support reasoning and planning by a pretrained large language model (LLM) controller and subsequent action execution. First, we adopt a structured reference generation strategy to enrich existing IRSTD datasets with concise captions concerning target attributes and background context. Building upon this, we design a reciprocal multi-task learning scheme to facilitate coordinated training of the detection and captioning branches for joint perception of infrared small targets. Moreover, a deformable spatio-temporal attention mechanism is introduced to further enhance target-background discriminability through adaptive aggregation of target-discriminative information. At inference time, task-adaptive interpretation and analysis of the targets can be conducted through interactive user instructions, enabling deeper cognition beyond static perception. Extensive experiments demonstrate that the proposed agentic IRSTD framework achieves leading performance on both detection and captioning tasks, while effectively enabling interactive cognition of the detected targets under diverse task requirements.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.16134v1' target='_blank'>SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yifei Wang, Kaiyao Hou, Junqin Huang, Yanchu Li, Shengyun Liu, Shaoqing Ma, Xiaofei Wan, Linghe Kong</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-10 05:06:47</h6>
+<p class='card-text'>Tool-using large language model (LLM) agents can manipulate local files, system processes, and external web services to automate complex real-world workflows. However, existing agent platforms adopt persistent full-task permission models. Such overbroad, long-lived privileges substantially expand the attack surface, enabling indirect prompt injection adversaries to chain cross-step privileges and cause sensitive data leakage or unauthorized system manipulation. To mitigate this critical security vulnerability, we present SnapClaw, a security framework that enforces stepwise least privilege via a novel permission-flow control paradigm. SnapClaw decouples untrusted agent reasoning from privilege governance through sandbox isolation and an external trusted controller. It transforms agent-generated multi-step workflows into fine-grained, step-bounded resource permission flows with a dedicated reviewer LLM. All permission specifications are statically validated and compiled into an immutable runtime plan to prevent runtime policy tampering. During execution, the controller activates only step-specific privileges and fully revokes all permissions before workflow transitions, preventing cross-step privilege accumulation and blocking out-of-step compound exploits. We implement SnapClaw and evaluate it on 140 adversarial and 120 benign tasks. Experimental results demonstrate that SnapClaw boosts the defense success rate from OpenClaw's 43.6% to 96.4%, while achieving 97.5% benign-task success with $1.41\times$ P95 latency and $0.88\times$ token use relative to OpenClaw.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15907v1' target='_blank'>Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Miguel Gil-Castilla, Mrunal Sarvaiya, Guillermo Heredia, Anibal Ollero, Giuseppe Loianno</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 23:39:12</h6>
+<p class='card-text'>Aerial robots are versatile platforms for efficient package transportation in safety-critical scenarios, but reliable long-horizon mission execution requires effective collaboration with human supervisors. Enabling shared autonomy for these aerial systems requires natural-language communication, interpretable task decomposition, and explicit mechanisms for human oversight of safety-critical decisions. To address these challenges, we present Prompt2Fly, a hierarchical framework that combines large language models (LLMs) and vision-language models (VLMs) to translate natural-language commands into executable aerial payload-transportation missions using egocentric robot observations. Prompt2Fly employs an LLM to generate reactive behavior trees grounded in validated aerial transportation behaviors, while extracting task-relevant context to condition VLM-based navigation skills. This architecture combines the semantic reasoning and generalization capabilities of pretrained models with the interpretability and modularity of established planning and control algorithms. We demonstrate Prompt2Fly on cable-suspended payload transportation, where the system's underactuated and coupled payload dynamics introduce multiple challenges. We validate the framework through extensive real-world experiments using onboard cameras and a magnetic pickup mechanism. The system identifies and transports payloads in various environments and under different task specifications. To the best of our knowledge, Prompt2Fly is the first system to demonstrate vision-language-based autonomous payload transportation using slung-load aerial robots.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15388v1' target='_blank'>cognition: Neurosymbolic Foundation for Trustworthy Autonomous Agents</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Shiwali Mohan, Nate Derbinsky</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 17:57:29</h6>
+<p class='card-text'>Large language models (LLMs) have enabled agents to handle complex, real-world interaction, yet they remain unreliable on tasks that require multi-step reasoning under strict rules: accuracy degrades as complexity grows, outputs vary from run to run, and decisions cannot be audited. Neurosymbolic AI address these failures by pairing LLMs with explicit representations and symbolic reasoning, and have achieved strong results in domains from law to planning and optimization. We present \cog, an open Python framework that builds on these successes to provide an \emph{integrative} agent architecture, in which designers combine several modes of neurosymbolic reasoning within a single agent. LLMs and symbolic reasoning play complementary roles: LLMs interpret and generate natural language by translating it to and from typed domain objects, while symbolic components make decisions and reason deterministically. We demonstrate the generality of \cog with six agents spanning health-data de-identification, combinatorial problems, legal eligibility validation, policy-compliant incident triage, payments policy enforcement, and logistics price quoting. On de-identification, a \cog agent with a local 20B-parameter model outperformed an LLM-only agent using Claude Sonnet~5.5 in every run. On the combinatorial problems, \cog agents solved every instance within seconds on a CPU, whereas GPT-5.5's accuracy declined with complexity and its latency grew to minutes.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15265v1' target='_blank'>Graph-Coupled Cyber-Operations Planning: A Colored Petri-Net Planner over a Property-Graph Operational Memory</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Kristina Bodeman, Mattias Gaalnander, Dalton Duvio, Marko Orescanin</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 16:35:22</h6>
+<p class='card-text'>Planning red-team operations requires choosing actions from incomplete and changing observations. We present SPELL, an agentic software system for supporting authorized cyber assessments, and study its planning and operational-memory subsystem. A Colored Petri Net plan-space graph declares capability requirements and possible outcomes; a schema-driven property graph records target knowledge. Typed capability tokens connect them. Deterministic routines check bindings, search category-level dependencies and process observations, while large language models (LLMs) support extraction, candidate selection and runtime decisions. We formalize witness preservation and a category-reachability bound under explicit assumptions. Separate component studies examine catalog regression, extraction, coordination and planning. Historical LLM planning agreement ranges from 32% to 68% against an enumerator-derived reference; it does not measure independently validated correctness. A separate 24-case finite diagnostic checks concrete task refinements and finds infeasible proposals from both the unchanged enumerator and GPT-4o. A recorded engagement illustrates the subsystem under a supplied workflow. The contribution is an inspectable interface between observations and planning. Production contract validation, preservation of bindings through execution and integrated temporal revalidation remain outstanding.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.14832v1' target='_blank'>A Human in the Loop LLM Expert Pipeline for Formulating Operations Research Problems</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Silvia Alonzo</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 11:48:46</h6>
+<p class='card-text'>Large Language Models (LLMs) can now automate part of the formulation of Operations Research problems, but a structural limitation remains: a plausible, executable output does not guarantee that the mathematical model represents the original problem. We design and evaluate a hybrid LLM-expert pipeline that treats human time as a quantity to be minimized at a given level of accuracy, rather than as an implicit variable. The framework organizes the process into five stages (text enrichment, modeling and review, code generation with self-repair, independent programmatic validation, and learning through dual memory) and governs the transfer of control to the expert through explicit handoff rules derived from error taxonomies in the literature. Accuracy, human time, efficiency, stage-specific handoff rate and correction cost make the trade-off measurable. The evaluation uses twenty original IP and MILP problems with certified optimum, spanning ten domains and two difficulty levels, and compares the expert alone, three autonomous LLMs from different capability and cost tiers, and the three corresponding hybrid pipelines; a paired ablation isolates the effect of reusing accumulated corrections, and a real planning case addresses transferability. The contribution is an explicit allocation of tasks between model and expert: automation handles the repetitive and verifiable part of formulation, while the expert addresses the points where domain judgment is decisive.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.14742v1' target='_blank'>GRIPS: Evidence-grounded RAG for Sustainable Public Procurement</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yingqiang Gao, Niklas Schmidt, Luca Rolshoven, Veton Matoshi, Jeremy Austin Jan, Matthias Stürmer, Gerold Schneider, Tilia Ellendorff</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 10:33:34</h6>
+<p class='card-text'>Sustainable public procurement requires evidence-based sustainability criteria, yet drafting them remains manual, time-consuming, and difficult to standardize across groups of goods and services. We present GRIPS (Grounded Retrieval In Procurement Sustainability), an accessible retrieval-augmented generation framework that assists procurement experts in drafting criteria grounded in authoritative documents. GRIPS integrates hierarchical document ingestion, hybrid retrieval, cross-encoder re-ranking, and adaptive evidence verification. We compare eight generation strategies spanning direct in-context prompting, Chain-of-Thought reasoning, and Tree-of-Thought search, including retrieval-grounded planning tailored to hierarchical procurement criteria. We evaluate this framework through a case study using Swiss national sustainability recommendations. Our evaluation combines LLM-as-a-Judge with assessment by native German-speaking procurement researchers to measure evidence-grounding, completeness, diversity, and correctness. Across multiple groups of goods and services, direct in-context prompting outperforms more elaborate reasoning strategies, while the evidence-grounding retrieval pipeline substantially improves factual grounding and practical applicability. These findings offer a systematic study of accessible RAG for sustainable procurement and inform knowledge-intensive professional drafting.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.14701v1' target='_blank'>From AI-ready to Agent-ready: Towards New Paradigm of Scientific Data Sharing in Agentic AI Era</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yuanchun Zhou, Hengshu Zhu, Hao Wang, Qingqing Long</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 10:04:47</h6>
+<p class='card-text'>Next-generation artificial intelligence (AI) is evolving from LLM-based applications toward agentic AI systems with autonomous perception, planning, decision-making, and execution capabilities. Meanwhile, the service of scientific data sharing is shifting from "whether scientists can find and access data" to "whether they can use those data effectively to make new scientific discoveries". Based on this background, the concept of AI-ready scientific data has emerged, aiming to address the key question of how AI models can use scientific data. In the agentic AI era, AI for Science (AI4S) applications further require scientific data to be autonomously discovered, understood, evaluated and traced by AI agents. This paper proposes the new concept of agent-ready scientific data and develops the PACT principles as its basic requirements. It further puts forward a new agent-ready scientific data sharing service design based on scientific data skills. Finally, this paper suggests that China should promote the formulation of standards for scientific data skills and the development of a corresponding global sharing platform, so as to build the scientific data infrastructure and governance system for open science in the agentic AI era.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.14381v1' target='_blank'>CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yanhang Shi, Jian Li, Yong Liu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 05:41:59</h6>
+<p class='card-text'>Batch agent workloads run concurrent multi-step sessions on a shared serving engine, overlapping tool execution with model inference. The growing prefix caches limit concurrency under a fixed GPU memory budget: admitting too many sessions can trigger repeated cache eviction followed by context recomputation, leading to throughput collapse. Context compaction reduces per-session memory footprints to enable higher concurrency, but the modified contexts may no longer match cached prefixes, triggering KV state recomputation. We present CARTA, which leverages anticipated context reductions to guide session admission and cache eviction decisions ahead of actual context compaction. The harness generates a compaction plan for each idle session by selectively masking older tool results, weighing the cumulative token savings across future requests against the expected cost of recovering the masked results. Admission control dynamically adjusts the concurrency cap based on the projected post-compaction memory footprints of idle sessions. The eviction policy selects idle sessions by weighing the immediate memory reclaimed through eviction and the sustained memory savings from compaction against the expected re-prefill cost. The engine applies a compaction plan at prefix lookup only if it preserves all reusable cached tokens. We implement CARTA on vLLM. In memory-constrained SWE-bench replays, CARTA improves mean request throughput by 14-32% over Concur, an adaptive admission controller for agent serving. In a separate model-in-the-loop study of 106 continuations from 49 SWE-bench Verified tasks, CARTA reduces cumulative context tokens by 36% while incurring only a marginal decrease in the continuation resolution rate (71.7% versus 72.6% without compaction).</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.15607v1' target='_blank'>Rebuilding an Enterprise Software Development Lifecycle Around Coding Agents: An Industrial Experience Report from the London Specialty Insurance Market</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Remo H. Jansen, Sarah Kellerman, Barry Owens, Anthony Siggers, Kiara McFadden</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-09 02:21:38</h6>
+<p class='card-text'>Coding agents driven by large language models (LLMs) sharply reduce the marginal cost of generating software. We report on an industrial project---the delivery of Broker WorkBench, a specialty insurance and reinsurance placement platform for the London market---in which a team used this shift to move away from a Scrum-based, estimation-driven process toward a continuous, agent-assisted lifecycle. We describe four practices that emerged: (i) encoding traditional delivery roles (refinement, sizing, status reporting, traceability) as role-specialised agents, and subsequently retiring rather than automating the ceremonies those agents revealed to be without a remaining purpose; (ii) an "executable discovery" pipeline in which domain experts build disposable prototypes that an agent pipeline converts into behaviour-focused backlog items; (iii) replacing estimation and sprint planning with continuous, pull-based flow and outcome tracking; and (iv) a verification-centric quality model in which explicit, machine-checkable constraints (static types, schemas, a rules engine, and automated tests) serve as the primary correctness gate, complemented by risk-based, layered human and agent review. Measured against the project's original Scrum plan, delivery was approximately twelve months ahead of schedule and at approximately sixty percent of the cost of the larger team it replaced. We frame these numbers honestly as single-case, uncontrolled observations and devote a section to threats to validity. Our central argument is that much Agile ceremony is a proxy for low-bandwidth human communication, and that when producing and testing a prototype becomes cheaper than estimating it, the proxy loses its justification. We offer the resulting practices and pitfalls as transferable lessons for engineering organisations adopting agentic development.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.13230v1' target='_blank'>Evidence-State-Guided LLM Agent for Planetary Gear Fault Diagnosis</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Shunan Luo, Wanqiang Liu, Yinbo Wang, He Dai, Xinhua Long</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-08 14:10:41</h6>
+<p class='card-text'>Planetary-gear fault diagnosis requires multiple signal-processing tools and physical interpretation to relate complex vibration features to gear kinematics and fault mechanisms. Such investigations typically depend on experts to select analyses and integrate their results into diagnostic judgments. This study develops an evidence-state-guided large language model (LLM) agent to coordinate this process. Following deterministic initialization, the LLM selects further examinations, interprets numerical results, and revises diagnostic hypotheses using accumulated evidence. The framework combines diagnostic context construction, controlled tool execution, and evidence-grounded hypothesis assessment. An evolving evidence state retains physical references, analytical observations, and their links to candidate hypotheses, guiding subsequent decisions and making diagnostic conclusions traceable. A recorded session demonstrates the workflow from initial signal examination to report generation. A process assessment of four LLM configurations across five diagnostic cases shows how the agents extend analyses, inspect frequency components, and adapt actions to tool feedback. Targeted inspections recover weak components omitted from broader summaries, whereas planning and adaptation to tool feedback prove more consistent than the interpretation of method boundaries and the use of counterevidence. These results demonstrate the feasibility of LLM-organized signal analysis and evidence synthesis for planetary-gear fault diagnosis, while highlighting the need for greater consistency between numerical evidence and diagnostic interpretation. Code and representative investigation reports are available at https://github.com/AnziiLuo/PlanetGearDiag-Agent.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.12987v1' target='_blank'>ForeAct: Training Autoregressive LLM Agents to Look Ahead, Not by Searching</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Taoran Fu, Ziqian Wang, Shugong Xu</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-08 11:39:30</h6>
+<p class='card-text'>Autoregressive LLM agents decode one action at a time, yet their next-token objective never asks the representation to encode whether future actions remain feasible. The result is action myopia: agents walk into irreversible dead ends on tasks that demand lookahead. Diffusion language models owe part of their planning advantage to jointly predicting future tokens, and ForeAct brings this joint prediction into agent training at action granularity, without test-time search. Two objectives act on lightweight heads attached to action-boundary states. Latent Future-Action Prediction forecasts distributions over future action sketches estimated from offline teacher continuations, while Plan-Consistency Regularization keeps successive forecasts consistent as the environment branches. The heads are removed at deployment, leaving the unchanged single-pass ReAct loop. Finetuned separately on $τ^2$-Bench Airline and Retail, AppWorld, and SWE-bench Verified, ForeAct improves macro-average success by 8.6 points over a ReAct agent finetuned on the same demonstrations, 4.3 times the gain of a deployment-matched multi-token-prediction control. On $τ^2$-Bench, dead-end entry falls from 9.7% to 3.4%. The effective lookahead depth, the farthest future action whose information still changes the next decision, rises from 2.1 to 6.5 actions on Airline and from 2.2 to 6.1 on Retail, a roughly threefold gain.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.12814v1' target='_blank'>AssertLLM-Agent: From LLM-based Assertion Generation to Agentic Verification Improvement</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Wenji Fang, Yuchao Wu, Zhiyuan Yan, Mengming Li, Min Li, Shang Liu, Junxian He, Fengbin Tu, Hongce Zhang, Zhiyao Xie</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-08 09:35:08</h6>
+<p class='card-text'>Recent advances in large language models (LLMs) have enabled automatic generation of SystemVerilog Assertions (SVAs) from design specifications. However, practical formal verification closure requires iterative improvement of verification quality rather than assertion generation alone, motivating a shift from LLM-based correct assertion generation to agentic verification-quality improvement. In this work, we present AssertLLM-Agent, a self-improving agentic framework for formal property verification. The framework combines an agentic verification workflow with trajectory-based skill learning: the workflow iteratively performs testplan generation, SVA synthesis, and evaluation-driven refinement using formal property verification, coverage analysis, and mutation testing as feedback, while the skill-learning module distills successful trajectories into reusable testplan and SVA skills. Together, these components transform assertion generation into a continual verification improvement process that improves verification quality and accumulates verification expertise over time. We evaluate AssertLLM-Agent on 20 specifications with diverse design types and scales. For pre-RTL assertion generation, the framework achieves 84% FPV pass rate and 88% COI coverage. For post-RTL verification improvement, it achieves 100% FPV pass rate, 95% COI coverage, 76% proof coverage, 73% formal coverage, and 92% mutation kill rate on average. These results demonstrate the effectiveness of formaltool feedback, structured verification planning, and reusable verification knowledge for agentic verification improvement.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.12369v1' target='_blank'>Team Navigator: An LLM-powered Facilitator for Group Deliberation in Multidisciplinary Team Meetings</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yueqing Xuan, Kacper Sokol, Danula Hettiachchi</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-08 02:59:34</h6>
+<p class='card-text'>Group decision-making plays an important role in many complex and high-stakes settings such as clinical care, where treatments are commonly planned through multidisciplinary team meetings. However, group discussions are often undermined by social and time pressure as well as inadequate preparation, which may impair the expression of different perspectives and curtail analytical thinking. In this context, the growing capabilities of large language models provide opportunities to improve team decision-making and consensus-seeking. We therefore propose Team Navigator -- an LLM-powered facilitator that supports critical deliberation in group meetings while preserving the agency of individuals. Our tool consists of two components: a pre-meeting case brief that identifies items in need of attention; and an in-meeting facilitator that organises courses of action proposed by the team members, contextualises them with supporting and opposing arguments and highlights overlooked evidence to encourage analytical thinking. We present an initial prototype of Team Navigator and demonstrate its functionality by simulating multidisciplinary team discussions with LLM-based agents. Our work explores a human-centred approach to integrating large language models into team decision-making, focusing on how to complement and enhance, rather than automate, human reasoning.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.12168v1' target='_blank'>LabEvolve: Evidence-Driven Program Evolution for Quantum Circuit Compilation</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Jinghong Hu, Krishna Upadhyay, Umar Farooq, A. B. Siddique</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 22:34:04</h6>
+<p class='card-text'>Many engineering problems, such as quantum circuit compilation, require a program that solves unseen instances within a time limit. Program evolution with large language models (LLMs) can find such programs, but most existing frameworks have three limitations. First, they choose edits based on evaluation results, without measuring why a program falls short. Second, they keep new programs with higher mean scores even when the difference is not statistically significant. Third, they keep the same search strategy when progress stalls. We present LabEvolve, an evidence-driven framework organized like a research laboratory with three roles that base their decisions on diagnostic measurements and statistical tests. An LLM director plans next steps from measurements of the best programs. LLM researchers implement each idea and test it in their own experiments. A rule-based controller replaces a program only with one that passes a paired statistical test. When search stalls, the controller starts a paradigm round restricted to new algorithm types. It then runs a recombination round to combine programs that perform well on different instances. For evaluation, we introduce QCompileBench, a benchmark of 3,168 quantum compilation instances with verifiers, fixed train, validation, and test splits, reference results from classical tools, and an equal-cost protocol. We compare LabEvolve with ShinkaEvolve, GEPA, and AIRA-dojo, on four QCompileBench tasks and two classical tasks at equal cost. LabEvolve achieves the lowest mean test loss on four of the six tasks, with a statistically significant gain on three, and ranks second on the other two. It also obtains the largest reduction in test loss per submitted program on all six tasks. On online bin packing, LabEvolve reduces test loss by 58.7% relative to the start program, nearly twice the 30.1% reduction of the second-best framework, ShinkaEvolve.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.12086v1' target='_blank'>HSGC-Explore: Incremental Hierarchical Scene Graph Completion for Embodied Exploration</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Rohit Menon, Saksham Gautam, Maren Bennewitz</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 21:07:30</h6>
+<p class='card-text'>To explore unseen homes effectively, a service robot must reason beyond its current field of view (FoV). Hierarchical scene graphs (HSGs) compactly represent mapped spaces, yet relying only on already observed structure offers no guidance toward undiscovered rooms. Existing methods struggle in closed-loop exploration: dense semantic completion incurs heavy compute, while graph completion via diffusion or LLM queries introduces high latency, making both unsuitable for incremental online embodied exploration. We present \mbox{HSGC} and \mbox{HSGC-Explore}, an incremental hierarchical scene graph completion model and belief-guided exploration planner. At each step, \mbox{HSGC} updates room and furniture beliefs from single-view FoV graphs capturing visible structure, furniture, small objects and relations. Using the number of rooms as a coarse prior helps the model bound how many rooms remain and anticipate plausible furniture, without requiring floor plans or room layouts. By dropping cross-view graph association our approach avoids error-prone matching across frames, while within-view room groupings preserve local context. Our recurrent memory infers room context first and then predicts plausible room furniture. In evaluation, \mbox{HSGC} runs in 8.36\,ms per step, improves unseen furniture and room discovery over graph-merging baselines without cross-view tracking, and \mbox{HSGC-Explore} raises furniture-coverage AUC over observed-only exploration across 100 unseen apartments.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.11687v2' target='_blank'>MedNav: Grounding LLM Agents in Executable Guideline Graphs for Surgical Procedure Coding</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Amir Aghdam, Shawn Bonk, Mahdi Alizadeh</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 18:53:35</h6>
+<p class='card-text'>Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interacting billing rules that change every year. We present MedNav, which grounds large language model (LLM) reasoning in an executable knowledge graph compiled from coding guidelines. The LLM acts as an agent that can only navigate the graph through tools, quoting the note for each fact it records; a deterministic executor selects the codes, enforces every encoded rule, and asks the surgeon a targeted question wherever a deciding fact remains unresolved. A clinical workspace shows coders the navigation path as a reviewable reasoning trace and lets surgeons answer questions with one tap; the graph works with any compatible LLM without fine-tuning. On 1,965 real operative notes from Jefferson Health neurosurgery, with four open-weight models served on-premise, MedNav improves micro-F1 over retrieval augmentation by 3.9 to 25.0 points, reaching 74.6, with no NCCI, add-on, or unit-limit violations, and once an oracle answers its questions from the billed codes, its output includes every billed code for up to 71% of notes. MedNav is open source and planned for deployment at Jefferson Health.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.11570v1' target='_blank'>PartBloom: Structure First, Detail Blooms</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Yuanbo Lyu, Zhiheng Li, Saining Zhang, Junhao Chen, Hao Zhao</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 17:51:03</h6>
+<p class='card-text'>Generating high-quality 3D assets with explicit part structure from a single image remains challenging. Existing part-aware generation and decomposition methods often require subsequent completion to recover hidden part geometry or exhibit limited generalization across diverse object structures. Recent advances in agentic 3D modeling enable flexible semantic decomposition and structural planning, but generating detailed geometry and high-fidelity appearance through programmatic operations remains challenging. We introduce PartBloom, a framework that combines the structural reasoning of an LLM agent with pretrained 3D generative priors. The agent plans semantic parts and constructs coarse geometry through programmable voxel operations, iteratively reviewing and repairing the results using visual feedback. A generative refinement stage then enriches geometry and appearance while preserving part identities and structure, followed by fused decoding into separate, closed part meshes. Extensive experiments demonstrate that PartBloom achieves strong part-level structural accuracy while preserving the visual fidelity of the underlying 3D generative model.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.11523v1' target='_blank'>When Majority Vote Hurts: LLM-Judge Panels Can Trail a Single Judge under Frozen Evaluation Protocols</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Zijia Wang, Linfeng He, Wenhao Hui, Haoran Liu, Yufei Luo</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 17:18:31</h6>
+<p class='card-text'>Aggregating multiple large language model (LLM) judges by majority vote, the "LLM-as-a-jury" recipe, is widely assumed to beat any single judge. We test this assumption on adversarial AgentDojo agent-trace evaluation with the panel, judge prompt, and aggregation rule fixed before scoring, and we find the opposite ordering: the five-vendor frontier majority trails a single judge selected on labeled data by cross-fitting by $+0.084$ balanced accuracy (cluster CI $[-.008,.155]$), and trails a judge frozen before the final trace batch by $+0.110$ (CI $[.032,.185]$) on fresh injections of previously seen tasks. We prove why votes alone cannot avert this: judge accuracy and error dependence are not identifiable from unlabeled votes, and committing to the majority or to one judge from votes alone is minimax-hard ($K=3$, worst-case regret $\geq 1/20$, machine-checked). A small audit set improves mean accuracy but still harms in a fraction of deployments at tiny label budgets, and a gate designed to bound that harm failed its prespecified criterion under a strict re-analysis. On a task-disjoint injection benchmark whose analysis plan was committed before judging, the same frozen judge beats the same majority by $+0.099$ (CI $[.083,.115]$), while an open-weight panel on the same corpus shows a negligible gap ($+0.007$), consistent with the ordering depending on panel composition. Panels therefore need labeled auditing rather than trust in agreement. The reproducibility package includes all deterministic analysis inputs conditional on frozen votes.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.11364v1' target='_blank'>Callboard: Agent-Assisted Venue Recommendation, Publication Planning and Deadline Tracking</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Fabian Lukassen, Christoph Weisser</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 16:04:03</h6>
+<p class='card-text'>Researchers choose publication venues, plan fallback options and track submission deadlines by hand, often before the dates of the next edition are announced. Callboard is an open-source web application that supports all three steps. Researchers describe their work, upload a draft or paste a paper link, and see the journals and conferences where similar recent papers appeared. For a specific manuscript, a project workspace estimates the probability of acceptance at each candidate outlet with a Bayesian credible interval. The workspace compares venue reputation, deadlines and review duration, and builds sequential submission plans with an in-app agent that uses a large language model (LLM). Researchers follow chosen venues on a personal board and receive upcoming conference deadlines in an iCalendar feed. A shared catalogue stores each key date as confirmed or estimated. A deterministic rule projects the next cycle of a conference, and an LLM agent in the background checks official pages and logs every change publicly. The code is available under the MIT licence at https://github.com/fabian-lu/callboard.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.11301v1' target='_blank'>Checkpoints and Rollbacks: Towards Operational Governance in Agentic AI Networking in 6G</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Iulisloi Zacarias, Fin Gentzen, Marla Grunewald, Admela Jukan</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 15:28:25</h6>
+<p class='card-text'>The ongoing 3GPP work on 6G places two trends at the center of the mobile system: agentic systems built on large language models (LLMs), and non-terrestrial access. Despite its rapid development, what remains widely unaddressed is the important aspect of operational governance, i.e., how an agent bounds, undoes, and verifies the changes it applies to a running network, including the non-terrestrial network segment, and whether its report of success can be trusted. This paper proposes a hierarchical, multi-agent, intent-based system (IBS) in which a dedicated decision model can make decisions under infrastructure constraints, while the multi-domain mobile network verifies every decision and does not rely solely on agent reports. As a baseline for operational governance, we propose to deploy rollbacks and checkpoints: while domain agents act only through typed tools to guarantee bounded actions, every change is recorded as a checkpoint, and a plan succeeds only when the checks of each affected domain and of the end-to-end service pass; otherwise, it is rolled back. We employ Jev to replace the LLM as decision model in mapping actions to agents. We evaluate the system architecture on an emulated 6G testbed, i.e., with emulated terrestrial and non-terrestrial access, along with an independent oracle that observes the network states. The multi-agent IBS lowers the share of unsafe runs from 25-32% to 1122% and uses 2.5-3 times fewer LLM tokens, mainly because it refuses harmful intents and rolls back changes that break the service. However, 25-29% of the agent's PASS reports are not confirmed by the independent oracle. The Jev model we use maps actions 7 times faster than the LLM and slightly more accurately, though our test shows its confidence is not calibrated. GEO access changes the outcomes by only a few percent but stretches the 95th percentile of the reconnection time from 18s to 65s.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.11226v1' target='_blank'>ELLSA-Bench: Towards Omnimodal Benchmarking of Closed-Loop Human-Scene-Robot Interaction</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Renrui Zhang, Siyin Wang, Lei Ding, Siyuan Hou, Jun Wang, Chao Zhang</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 14:52:30</h6>
+<p class='card-text'>Real-world human-robot interaction is inherently continuous, multimodal and situated: robots must perceive, communicate and act while coordinating with humans and the surrounding environment. Despite rapid progress in embodied models, few support real-time omnimodal interaction, while existing benchmarks lack closed-loop settings that jointly evaluate these capabilities. We introduce ELLSA-Bench, a closed-loop benchmark for naturalistic omnimodal human-scene-robot interaction in simulated environments. ELLSA-Bench explicitly models human behaviors through speech, body motion, gestures and lip movements, and evaluates robots across audio-visual perception, spoken communication and physical action. It comprises 40 atomic scenarios across four families and three interaction levels, covering audiovisual grounding, human-robot collaboration, concurrent communication and action and interruption-aware interaction. To capture the continuous nature of real-world interaction, we incorporate full-duplex tasks requiring robots to listen and observe while speaking and acting. For evaluation, an LLM planner is used to generate scene-grounded interaction plans and synthesize temporally coordinated dialogue, human behaviors and robot actions for scalable naturalistic interaction generation. Finally, we introduce two complementary baselines for full-duplex interaction: a streaming end-to-end audio-visual-action model and an asynchronous agent-based framework, Robo-Harness. Experimental results show that current models can perform visual perception, speech interaction and action execution, yet struggle to coordinate these modalities during interaction.</p>
+</div>
+</div>
+</div>
+<div class='col-md-6 mb-4'>
+<div class='card'>
+<div class='card-body'>
+<h4 class='card-title'><a href='https://arxiv.org/abs/2612.11071v1' target='_blank'>LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</a></h5>
+<h5 class='card-subtitle mb-2 text-muted'>Authors:Xiaofeng Mao, Peijia Lin, Shaohao Rui, Yibo Zhang, Ruiyu Yan, Weijie Ma</h6>
+<h6 class='card-subtitle mb-2 text-muted'>Date:2026-12-07 13:38:56</h6>
+<p class='card-text'>Long-form audiovisual video production requires both narrative planning and fine-grained visual-acoustic synthesis, which neither standalone language models nor diffusion transformers achieve alone. We introduce LynnReal-Omni 2.0, an agentic multimodal video framework for native 1080p film production and world interaction. For planning, Omni-Agent adapts a community post-trained Qwen3.8-27B checkpoint via SFT and RLOO into our 27B Omni-Director, handling visual grounding, storyboarding, white-box 3D authoring, and closed-loop diffusion tool calling. For rendering, our 32B 50-block Omni-Base and 27B 42-block Omni-Flash share one end-to-end multimodal diffusion pipeline across text, image/video/audio references, body and hand pose, white-box 3D proxies, editing, native first-pass restoration, and bidirectional streaming with simulated history-error replay. Paired Reference-DINO bounding-box supervision, inverse-CFG training, and a T2V anchor mixture stabilize scaling and suppress pose and proxy leakage. To reach native HD without multi-step overhead, Omni-Refiner upgrades 756p drafts to 1080p in one forward pass while repairing white-box, pose, hand, and structural defects. A unified TDM and motion-region DMD distillation recipe accelerates both models, with Omni-Flash reaching 0.479 s latency on one H100 using a 3-step LoRA and Light-VAE, while aligning Omni-Director as the DiT's shared text encoder enables single-laptop deployment. Trained on ~190 TB of curated multimodal data and native-1080p repair pairs, Omni-Base ranks first on 432 WorldDraft conditions (66.81 overall, 82.64 realization, 78.44 persistence, 18.77 leakage), improves editing, reference generation, restoration, and visual reasoning, and directs a 12-shot, 120-second film. With bidirectional streaming and a 2B stereoscopic diffusion model, the system also supports interactive binocular 3D viewing on XR/VR displays.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'></script>
+</body>
+</html>
